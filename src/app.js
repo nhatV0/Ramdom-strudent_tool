@@ -15,7 +15,7 @@
     called: [],     // id theo thứ tự đã gọi
     secret: [],     // id sẽ được gọi ở các lượt tới
     theme: 'candle',
-    duration: 6,
+    duration: 10,
     noRepeat: true,
     sound: true,
   }, load());
@@ -209,6 +209,12 @@
     $('revealLead').textContent = lead;
     $('revealName').textContent = name;
     $('reveal').hidden = false;
+    // thu nhỏ chữ cho vừa màn hình khi tên dài
+    const nameEl = $('revealName');
+    nameEl.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(nameEl).fontSize);
+    const maxW = window.innerWidth * 0.92;
+    while (nameEl.scrollWidth > maxW && size > 30) { size *= 0.92; nameEl.style.fontSize = size + 'px'; }
     $('revealName').style.animation = 'none';
     void $('revealName').offsetWidth;
     $('revealName').style.animation = '';
