@@ -45,7 +45,8 @@ button { font: inherit; cursor: pointer; }
   font-size: 14px; font-weight: 700; line-height: 1.1;
   touch-action: manipulation;
 }
-.theme-tab .ico { font-size: 30px; }
+.theme-tab .ico { font-size: 30px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+.theme-tab .ico img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .theme-tab:hover { background: rgba(255,255,255,.16); }
 .theme-tab[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: #fff; }
 .top-actions { display: flex; align-items: center; gap: 8px; }
@@ -100,7 +101,7 @@ button { font: inherit; cursor: pointer; }
 .stage-empty {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   align-items: center; justify-content: center; text-align: center; gap: 8px;
-  font-size: 22px; z-index: 5; background: rgba(0,0,0,.35);
+  font-size: 22px; z-index: 8; background: rgba(10,8,30,.55); text-shadow: 0 2px 6px #000;
 }
 .stage-empty .big { font-size: 40px; font-weight: 800; margin: 0; }
 
@@ -799,7 +800,7 @@ window.BUILTIN_ASSETS = {
     lead: 'Thợ săn tìm thấy',
     async run(ctx) {
       const { field, W, H } = setup(ctx, 'hunter');
-      const hs = Math.min(H * 0.45, W * 0.16);
+      const hs = Math.min(H * 0.45, Math.max(W * 0.16, 110));
       addActor(field, 'hunter', hs * 0.86, hs, hs * 0.5, H - hs * 0.55);
       const left = hs + 10;
       const g = grid(ctx.pool.length, left, H * 0.2, W - left - 10, H * 0.78, 1.2);
@@ -1289,16 +1290,24 @@ window.BUILTIN_ASSETS = {
     renderSecret();
   }
 
+  const ICON_SPRITE = { candle: 'ghost', space: 'rocket', hunter: 'hunter', claw: 'toy', balloon: 'balloon', duck: 'duck' };
+  function themeIcon(k) {
+    const key = ICON_SPRITE[k];
+    return window.Sprites.hasAsset(key) ? window.Sprites.sprite(key) : THEMES[k].icon;
+  }
   function renderThemeTabs() {
     $('themeTabs').innerHTML = THEME_KEYS.map((k, i) =>
-      `<button class="theme-tab" data-key="${k}" title="Phím ${i + 1}"><span class="ico">${THEMES[k].icon}</span>${THEMES[k].name}</button>`).join('');
+      `<button class="theme-tab" data-key="${k}" title="Phím ${i + 1}"><span class="ico">${themeIcon(k)}</span>${THEMES[k].name}</button>`).join('');
   }
 
   /** Dựng sân chờ (chưa bấm gọi) để giáo viên thấy chủ đề. */
+  const SAMPLE = ['An', 'Bình', 'Chi', 'Dũng', 'Hà', 'Huy', 'Lan', 'Minh'].map((name, i) => ({ id: -1 - i, name }));
   function preview() {
-    if (running || !state.students.length) return;
+    if (running) return;
     const theme = THEMES[state.theme];
-    const pool = shuffle(available().length ? available() : state.students).slice(0, theme.cap);
+    // Chưa có danh sách: vẽ sân với tên mẫu để thấy nhân vật
+    const src = state.students.length ? (available().length ? available() : state.students) : SAMPLE;
+    const pool = shuffle(src).slice(0, theme.cap);
     const noop = () => {};
     theme.run({ stage: $('stage'), pool, winner: pool[0], duration: 0, preview: true, sfx: { tick: noop, whoosh: noop, pop: noop, bang: noop, win: noop } })
       .catch((e) => console.error(e));
@@ -1404,11 +1413,11 @@ window.BUILTIN_ASSETS = {
     const info = window.Sprites.ASSET_INFO[key];
     const url = await window.Sprites.fileToDataUrl(f, info.bg ? 1600 : 512);
     if (!window.Sprites.setCustom(key, url)) toast('Bộ nhớ trình duyệt đầy, hãy dùng ảnh nhỏ hơn');
-    renderAssets(); preview();
+    renderAssets(); renderThemeTabs(); render(); preview();
   });
   $('assetList').addEventListener('click', (e) => {
     const key = e.target.dataset && e.target.dataset.reset;
-    if (key) { window.Sprites.setCustom(key, null); renderAssets(); preview(); }
+    if (key) { window.Sprites.setCustom(key, null); renderAssets(); renderThemeTabs(); render(); preview(); }
   });
 
   // Bí mật

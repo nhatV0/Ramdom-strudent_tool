@@ -238,7 +238,7 @@
     lead: 'Thợ săn tìm thấy',
     async run(ctx) {
       const { field, W, H } = setup(ctx, 'hunter');
-      const hs = Math.min(H * 0.45, W * 0.16);
+      const hs = Math.min(H * 0.45, Math.max(W * 0.16, 110));
       addActor(field, 'hunter', hs * 0.86, hs, hs * 0.5, H - hs * 0.55);
       const left = hs + 10;
       const g = grid(ctx.pool.length, left, H * 0.2, W - left - 10, H * 0.78, 1.2);
