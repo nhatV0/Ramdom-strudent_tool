@@ -129,6 +129,19 @@ test('cả 6 chủ đề chạy không lỗi, kể cả lớp đông', async () 
   await page.close();
 });
 
+test('đổi chủ đề bằng nút bấm (màn hình cảm ứng)', async () => {
+  const { page } = await openPage();
+  await addNames(page, ['An', 'Bình', 'Cường']);
+  for (const key of ['space', 'hunter', 'claw', 'balloon', 'duck', 'candle']) {
+    await page.click(`.theme-tab[data-key="${key}"]`);
+    assert.strictEqual(await page.getAttribute(`.theme-tab[data-key="${key}"]`, 'aria-pressed'), 'true');
+    assert.ok(await page.$eval('#stage', (el, k) => el.classList.contains('t-' + k), key));
+  }
+  await page.setViewportSize({ width: 800, height: 1000 }); // máy tính bảng dựng đứng
+  assert.ok(await page.isVisible('.theme-tab[data-key="duck"]'));
+  await page.close();
+});
+
 test('danh sách được lưu lại khi mở lại trang', async () => {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();

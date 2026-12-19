@@ -9,10 +9,11 @@
 <body data-theme="candle">
 <header class="topbar">
   <h1 id="title" class="title" title="Gọi tên học sinh">🎲 Gọi tên</h1>
-  <nav id="themeTabs" class="theme-tabs" aria-label="Chọn chủ đề"></nav>
+  <span class="spacer"></span>
   <div class="top-actions">
     <span id="counter" class="counter" aria-live="polite">0/0</span>
     <button id="soundBtn" class="icon-btn" title="Bật hoặc tắt âm thanh" aria-label="Âm thanh">🔊</button>
+    <button id="fullscreenBtn" class="icon-btn" title="Toàn màn hình" aria-label="Toàn màn hình">⛶</button>
     <button id="settingsBtn" class="icon-btn" title="Cài đặt" aria-label="Cài đặt">⚙️</button>
   </div>
 </header>
@@ -28,6 +29,8 @@
   <aside class="side">
     <button id="goBtn" class="go-btn" disabled>GỌI TÊN</button>
     <p class="hint">hoặc bấm phím cách</p>
+    <h2 class="side-title">Chủ đề</h2>
+    <nav id="themeTabs" class="theme-grid" aria-label="Chọn chủ đề"></nav>
     <h2 class="side-title">Đã gọi <span id="calledCount">0</span></h2>
     <ol id="history" class="history"></ol>
     <button id="newRoundBtn" class="btn small">↺ Vòng mới</button>

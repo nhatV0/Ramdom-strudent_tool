@@ -34,14 +34,19 @@ button { font: inherit; cursor: pointer; }
   background: rgba(0,0,0,.25);
 }
 .title { margin: 0; font-size: 28px; white-space: nowrap; user-select: none; cursor: default; }
-.theme-tabs { display: flex; gap: 8px; flex: 1; overflow-x: auto; }
+.spacer { flex: 1; }
+.theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .theme-tab {
-  border: 2px solid transparent; border-radius: 999px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 72px; padding: 6px 4px;
+  border: 2px solid transparent; border-radius: 14px;
   background: rgba(255,255,255,.08); color: var(--ink);
-  padding: 8px 16px; font-size: 20px; font-weight: 700; white-space: nowrap;
+  font-size: 14px; font-weight: 700; line-height: 1.1;
+  touch-action: manipulation;
 }
+.theme-tab .ico { font-size: 30px; }
 .theme-tab:hover { background: rgba(255,255,255,.16); }
-.theme-tab[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.theme-tab[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: #fff; }
 .top-actions { display: flex; align-items: center; gap: 8px; }
 .counter { font-size: 22px; font-weight: 800; padding: 0 8px; }
 .icon-btn {
@@ -62,6 +67,7 @@ button { font: inherit; cursor: pointer; }
   width: 230px; display: flex; flex-direction: column; gap: 10px; min-height: 0;
 }
 .go-btn {
+  touch-action: manipulation;
   border: 0; border-radius: var(--radius);
   background: var(--accent); color: var(--accent-ink);
   font-size: 40px; font-weight: 900; letter-spacing: 1px;
@@ -180,7 +186,7 @@ kbd { background: rgba(255,255,255,.15); border-radius: 6px; padding: 1px 7px; f
 .stage .bg img { width: 100%; height: 100%; object-fit: cover; }
 .field { position: absolute; inset: 0; }
 .item {
-  position: absolute; display: flex; flex-direction: column; align-items: center;
+  position: absolute; display: flex; flex-direction: column; align-items: center; width: max-content;
   transform: translate(-50%, -50%);
   transition: opacity .4s, filter .4s, transform .3s;
 }
@@ -290,7 +296,9 @@ kbd { background: rgba(255,255,255,.15); border-radius: 6px; padding: 1px 7px; f
 @media (max-width: 900px) {
   .main { flex-direction: column; }
   .side { width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
-  .history { display: none; }
+  .history, .side-title, .hint { display: none; }
+  .theme-grid { order: 2; width: 100%; grid-template-columns: repeat(6, 1fr); }
+  .theme-tab { min-height: 60px; font-size: 12px; }
   .go-btn { font-size: 28px; padding: 14px 24px; flex: 1; }
   .title { font-size: 20px; }
 }
@@ -302,10 +310,11 @@ kbd { background: rgba(255,255,255,.15); border-radius: 6px; padding: 1px 7px; f
 <body data-theme="candle">
 <header class="topbar">
   <h1 id="title" class="title" title="Gọi tên học sinh">🎲 Gọi tên</h1>
-  <nav id="themeTabs" class="theme-tabs" aria-label="Chọn chủ đề"></nav>
+  <span class="spacer"></span>
   <div class="top-actions">
     <span id="counter" class="counter" aria-live="polite">0/0</span>
     <button id="soundBtn" class="icon-btn" title="Bật hoặc tắt âm thanh" aria-label="Âm thanh">🔊</button>
+    <button id="fullscreenBtn" class="icon-btn" title="Toàn màn hình" aria-label="Toàn màn hình">⛶</button>
     <button id="settingsBtn" class="icon-btn" title="Cài đặt" aria-label="Cài đặt">⚙️</button>
   </div>
 </header>
@@ -321,6 +330,8 @@ kbd { background: rgba(255,255,255,.15); border-radius: 6px; padding: 1px 7px; f
   <aside class="side">
     <button id="goBtn" class="go-btn" disabled>GỌI TÊN</button>
     <p class="hint">hoặc bấm phím cách</p>
+    <h2 class="side-title">Chủ đề</h2>
+    <nav id="themeTabs" class="theme-grid" aria-label="Chọn chủ đề"></nav>
     <h2 class="side-title">Đã gọi <span id="calledCount">0</span></h2>
     <ol id="history" class="history"></ol>
     <button id="newRoundBtn" class="btn small">↺ Vòng mới</button>
@@ -1258,7 +1269,7 @@ window.BUILTIN_ASSETS = {};
 
   function renderThemeTabs() {
     $('themeTabs').innerHTML = THEME_KEYS.map((k, i) =>
-      `<button class="theme-tab" data-key="${k}" title="Phím ${i + 1}">${THEMES[k].icon} ${THEMES[k].name}</button>`).join('');
+      `<button class="theme-tab" data-key="${k}" title="Phím ${i + 1}"><span class="ico">${THEMES[k].icon}</span>${THEMES[k].name}</button>`).join('');
   }
 
   /** Dựng sân chờ (chưa bấm gọi) để giáo viên thấy chủ đề. */
@@ -1331,6 +1342,11 @@ window.BUILTIN_ASSETS = {};
     const b = e.target.closest('.theme-tab');
     if (b) setTheme(b.dataset.key);
   });
+  function toggleFullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  }
+  $('fullscreenBtn').addEventListener('click', toggleFullscreen);
   $('goBtn').addEventListener('click', go);
   $('againBtn').addEventListener('click', go);
   $('closeRevealBtn').addEventListener('click', hideReveal);
@@ -1425,7 +1441,7 @@ window.BUILTIN_ASSETS = {};
     } else if (/^[1-6]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
       setTheme(THEME_KEYS[+e.key - 1]);
     } else if (e.key === 'f' || e.key === 'F') {
-      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {});
+      toggleFullscreen();
     }
   });
 

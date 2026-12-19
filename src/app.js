@@ -265,7 +265,7 @@
 
   function renderThemeTabs() {
     $('themeTabs').innerHTML = THEME_KEYS.map((k, i) =>
-      `<button class="theme-tab" data-key="${k}" title="Phím ${i + 1}">${THEMES[k].icon} ${THEMES[k].name}</button>`).join('');
+      `<button class="theme-tab" data-key="${k}" title="Phím ${i + 1}"><span class="ico">${THEMES[k].icon}</span>${THEMES[k].name}</button>`).join('');
   }
 
   /** Dựng sân chờ (chưa bấm gọi) để giáo viên thấy chủ đề. */
@@ -338,6 +338,11 @@
     const b = e.target.closest('.theme-tab');
     if (b) setTheme(b.dataset.key);
   });
+  function toggleFullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  }
+  $('fullscreenBtn').addEventListener('click', toggleFullscreen);
   $('goBtn').addEventListener('click', go);
   $('againBtn').addEventListener('click', go);
   $('closeRevealBtn').addEventListener('click', hideReveal);
@@ -432,7 +437,7 @@
     } else if (/^[1-6]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
       setTheme(THEME_KEYS[+e.key - 1]);
     } else if (e.key === 'f' || e.key === 'F') {
-      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {});
+      toggleFullscreen();
     }
   });
 

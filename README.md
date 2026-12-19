@@ -7,8 +7,8 @@ Chạy hoàn toàn trên trình duyệt, không cần mạng, không cần máy 
 Tải file **`goi-ten-hoc-sinh.html`** về máy lớp học, bấm đúp để mở bằng Chrome hoặc Edge.
 
 1. Bấm ⚙️ → dán danh sách (mỗi dòng một tên) hoặc **Nhập file Excel** (.xlsx, .xls, .csv). Trang tự tìm cột "Họ và tên", hoặc ghép cột "Họ" + "Tên".
-2. Chọn chủ đề ở thanh trên (hoặc phím `1`…`6`).
-3. Bấm **GỌI TÊN** hoặc phím cách. Bấm `F` để toàn màn hình khi chiếu.
+2. Chọn chủ đề bằng 6 nút to ở cột bên phải (bấm được trên màn hình cảm ứng), hoặc phím `1`…`6`.
+3. Bấm **GỌI TÊN** hoặc phím cách. Bấm nút ⛶ hoặc phím `F` để toàn màn hình khi chiếu.
 
 | Tính năng | Cách dùng |
 |---|---|
