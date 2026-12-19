@@ -1,0 +1,36 @@
+# Gọi tên học sinh kiểu game
+
+Trang gọi tên ngẫu nhiên cho lớp học, có 6 màn chơi: 🕯️ Nến ma, 🚀 Vũ trụ, 🎯 Thợ săn, 🧸 Gắp thú, 🎈 Bóng bay, 🦆 Đua vịt.
+Chạy hoàn toàn trên trình duyệt, không cần mạng, không cần máy chủ.
+
+## Dùng ngay
+Tải file **`goi-ten-hoc-sinh.html`** về máy lớp học, bấm đúp để mở bằng Chrome hoặc Edge.
+
+1. Bấm ⚙️ → dán danh sách (mỗi dòng một tên) hoặc **Nhập file Excel** (.xlsx, .xls, .csv). Trang tự tìm cột "Họ và tên", hoặc ghép cột "Họ" + "Tên".
+2. Chọn chủ đề bằng 6 nút to ở cột bên phải (bấm được trên màn hình cảm ứng), hoặc phím `1`…`6`.
+3. Bấm **GỌI TÊN** hoặc phím cách. Bấm nút ⛶ hoặc phím `F` để toàn màn hình khi chiếu.
+
+| Tính năng | Cách dùng |
+|---|---|
+| Không gọi lại | Bật sẵn. Gọi hết lớp thì tự sang vòng mới, hoặc bấm **↺ Vòng mới**. |
+| Chỉ định bí mật | Bấm `Shift + B` hoặc bấm 3 lần vào chữ "Gọi tên" ở góc trái. Gõ tên, Enter để xếp vào lượt tới. `Esc` để đóng. Màn chơi vẫn chạy bình thường rồi dừng đúng em đã chọn. |
+| Thời gian mỗi lượt | Thanh trượt 3 đến 15 giây trong Cài đặt. |
+| Âm thanh | Nút 🔊 ở góc phải. |
+| Thay hình nhân vật | Xem [docs/HINH-NHAN-VAT.md](docs/HINH-NHAN-VAT.md) (có sẵn câu lệnh vẽ Nano Banana). |
+
+File Excel mẫu: [docs/danh-sach-mau.xlsx](docs/danh-sach-mau.xlsx).
+
+Danh sách, các em đã gọi và ảnh tải lên được lưu trong trình duyệt của máy đó.
+
+## Sửa code
+Code nằm trong `src/` (HTML, CSS, JS thuần). Đặc tả các màn chơi: [docs/DAC-TA.md](docs/DAC-TA.md).
+
+```bash
+npm install          # cài xlsx (tạo file Excel mẫu khi kiểm thử) và playwright
+npx playwright install chromium
+npm run build        # gộp src/ thành goi-ten-hoc-sinh.html
+npm test             # build rồi chạy kiểm thử tự động
+```
+
+Khi sửa, mở thẳng `src/index.html` trong trình duyệt là xem được ngay, không cần build.
+Thêm `?fast` vào cuối địa chỉ để màn chơi chạy nhanh khi thử.

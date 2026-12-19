@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gọi tên học sinh</title>
+<meta name="claude:search" content="Trang gọi tên học sinh ngẫu nhiên kiểu trò chơi cho giáo viên chiếu lên lớp. Chọn một trong sáu màn chơi như nến ma, vũ trụ, thợ săn, gắp thú, bóng bay, đua vịt rồi bấm gọi tên để công bố một học sinh với chữ thật to. Giống vòng quay may mắn hay random name picker.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="candle">
+<header class="topbar">
+  <h1 id="title" class="title" title="Gọi tên học sinh">🎲 Gọi tên</h1>
+  <span class="spacer"></span>
+  <div class="top-actions">
+    <span id="counter" class="counter" aria-live="polite">0/0</span>
+    <button id="soundBtn" class="icon-btn" title="Bật hoặc tắt âm thanh" aria-label="Âm thanh">🔊</button>
+    <button id="fullscreenBtn" class="icon-btn" title="Toàn màn hình" aria-label="Toàn màn hình">⛶</button>
+    <button id="settingsBtn" class="icon-btn" title="Cài đặt" aria-label="Cài đặt">⚙️</button>
+  </div>
+</header>
+
+<main class="main">
+  <section id="stage" class="stage" aria-label="Sân chơi">
+    <div class="stage-empty" id="stageEmpty">
+      <p class="big">Chưa có danh sách lớp</p>
+      <p>Bấm <b>⚙️ Cài đặt</b> để dán tên hoặc nhập file Excel.</p>
+      <button class="btn primary" id="openSettingsEmpty">Thêm danh sách lớp</button>
+    </div>
+  </section>
+  <aside class="side">
+    <button id="goBtn" class="go-btn" disabled>GỌI TÊN</button>
+    <p class="hint">hoặc bấm phím cách</p>
+    <h2 class="side-title">Chủ đề</h2>
+    <nav id="themeTabs" class="theme-grid" aria-label="Chọn chủ đề"></nav>
+    <h2 class="side-title">Đã gọi <span id="calledCount">0</span></h2>
+    <ol id="history" class="history"></ol>
+    <button id="newRoundBtn" class="btn small">↺ Vòng mới</button>
+  </aside>
+</main>
+
+<!-- Màn công bố -->
+<div id="reveal" class="reveal" hidden>
+  <canvas id="confetti" class="confetti"></canvas>
+  <div class="reveal-card">
+    <p id="revealLead" class="reveal-lead"></p>
+    <p id="revealName" class="reveal-name"></p>
+    <div class="reveal-actions">
+      <button id="againBtn" class="btn primary big-btn">Gọi tiếp</button>
+      <button id="closeRevealBtn" class="btn big-btn ghost">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cài đặt -->
+<div id="settings" class="drawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-label="Cài đặt">
+    <div class="drawer-head">
+      <h2>Cài đặt</h2>
+      <button id="closeSettings" class="icon-btn" aria-label="Đóng">✕</button>
+    </div>
+
+    <h3>Danh sách lớp</h3>
+    <p class="muted">Mỗi dòng một tên. Hoặc nhập file Excel (.xlsx, .xls, .csv): trang tự tìm cột "Họ và tên".</p>
+    <textarea id="namesInput" rows="10" placeholder="Nguyễn Văn An&#10;Trần Thị Bình&#10;..."></textarea>
+    <div class="row">
+      <label class="btn" for="fileInput">📄 Nhập file Excel</label>
+      <input id="fileInput" type="file" accept=".xlsx,.xls,.csv,.txt,.ods" hidden>
+      <button id="saveNames" class="btn primary">Lưu danh sách</button>
+    </div>
+    <p id="importMsg" class="muted" aria-live="polite"></p>
+
+    <h3>Cách gọi</h3>
+    <label class="check"><input type="checkbox" id="noRepeat" checked> Không gọi lại em đã gọi</label>
+    <label class="slider">Thời gian mỗi lượt: <b id="durationVal">6</b> giây
+      <input type="range" id="duration" min="3" max="15" step="1" value="6">
+    </label>
+
+    <h3>Hình nhân vật</h3>
+    <p class="muted">Tải ảnh PNG nền trong suốt (vẽ bằng Nano Banana) để thay hình tạm. Ảnh được lưu trong trình duyệt này.</p>
+    <div id="assetList" class="asset-list"></div>
+
+    <h3>Phím tắt</h3>
+    <ul class="muted keys">
+      <li><kbd>Cách</kbd> gọi tên, gọi tiếp</li>
+      <li><kbd>1</kbd>…<kbd>6</kbd> đổi chủ đề</li>
+      <li><kbd>F</kbd> toàn màn hình</li>
+      <li><kbd>Esc</kbd> đóng bảng</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Chỉ định bí mật: Shift+B hoặc bấm 3 lần vào tiêu đề -->
+<div id="secret" class="secret" hidden>
+  <div class="secret-head">
+    <b>Lượt tiếp theo</b>
+    <button id="closeSecret" class="icon-btn small" aria-label="Đóng">✕</button>
+  </div>
+  <ol id="secretQueue" class="secret-queue"></ol>
+  <input id="secretSearch" type="search" placeholder="Tìm tên..." autocomplete="off">
+  <ul id="secretList" class="secret-list"></ul>
+  <button id="secretClear" class="btn small">Xóa hết</button>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="builtin-assets.js"></script>
+<script src="sprites.js"></script>
+<script src="themes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
