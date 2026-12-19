@@ -18,6 +18,8 @@ Tải file **`goi-ten-hoc-sinh.html`** về máy lớp học, bấm đúp để 
 | Âm thanh | Nút 🔊 ở góc phải. |
 | Thay hình nhân vật | Xem [docs/HINH-NHAN-VAT.md](docs/HINH-NHAN-VAT.md) (có sẵn câu lệnh vẽ Nano Banana). |
 
+File Excel mẫu: [docs/danh-sach-mau.xlsx](docs/danh-sach-mau.xlsx).
+
 Danh sách, các em đã gọi và ảnh tải lên được lưu trong trình duyệt của máy đó.
 
 ## Sửa code
