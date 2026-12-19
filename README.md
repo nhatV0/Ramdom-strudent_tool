@@ -14,7 +14,7 @@ Tải file **`goi-ten-hoc-sinh.html`** về máy lớp học, bấm đúp để 
 |---|---|
 | Không gọi lại | Bật sẵn. Gọi hết lớp thì tự sang vòng mới, hoặc bấm **↺ Vòng mới**. |
 | Chỉ định bí mật | Bấm `Shift + B` hoặc bấm 3 lần vào chữ "Gọi tên" ở góc trái. Gõ tên, Enter để xếp vào lượt tới. `Esc` để đóng. Màn chơi vẫn chạy bình thường rồi dừng đúng em đã chọn. |
-| Thời gian mỗi lượt | Thanh trượt 3 đến 15 giây trong Cài đặt. |
+| Thời gian mỗi lượt | Thanh trượt 4 đến 20 giây trong Cài đặt, mặc định 10 giây. |
 | Âm thanh | Nút 🔊 ở góc phải. |
 | Thay hình nhân vật | Xem [docs/HINH-NHAN-VAT.md](docs/HINH-NHAN-VAT.md) (có sẵn câu lệnh vẽ Nano Banana). |
 
@@ -23,7 +23,7 @@ File Excel mẫu: [docs/danh-sach-mau.xlsx](docs/danh-sach-mau.xlsx).
 Danh sách, các em đã gọi và ảnh tải lên được lưu trong trình duyệt của máy đó.
 
 ## Sửa code
-Code nằm trong `src/` (HTML, CSS, JS thuần). Đặc tả các màn chơi: [docs/DAC-TA.md](docs/DAC-TA.md).
+Code nằm trong `src/` (HTML, CSS, JS thuần). Chuyển động dùng thư viện GSAP, đã nhúng sẵn trong `src/vendor/` nên vẫn chạy không cần mạng. Đặc tả các màn chơi: [docs/DAC-TA.md](docs/DAC-TA.md).
 
 ```bash
 npm install          # cài xlsx (tạo file Excel mẫu khi kiểm thử) và playwright
