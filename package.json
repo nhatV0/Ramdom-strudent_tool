@@ -1,0 +1,14 @@
+{
+  "name": "goi-ten-hoc-sinh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trang gọi tên học sinh ngẫu nhiên kiểu game, chạy hoàn toàn trên trình duyệt",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node build.js && node --test tests/e2e.test.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0",
+    "xlsx": "0.18.5"
+  }
+}
