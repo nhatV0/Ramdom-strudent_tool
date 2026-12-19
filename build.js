@@ -26,7 +26,7 @@ let html = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
 html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, href) =>
   `<style>\n${fs.readFileSync(path.join(SRC, href), 'utf8')}</style>`);
 html = html.replace(/<script src="([^"]+)"><\/script>/g, (_, src) => {
-  const code = fs.readFileSync(path.join(SRC, src), 'utf8').replace(/<\/script/gi, '<\\/script');
+  const code = fs.readFileSync(path.join(SRC, src), 'utf8').replace(/<\/script/gi, '<\\/script').replace(/\uFFFD/g, '\\uFFFD');
   return `<script>/* ${src} */\n${code}\n</script>`;
 });
 fs.writeFileSync(OUT, html);
