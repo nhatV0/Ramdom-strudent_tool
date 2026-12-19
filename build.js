@@ -30,4 +30,5 @@ html = html.replace(/<script src="([^"]+)"><\/script>/g, (_, src) => {
   return `<script>/* ${src} */\n${code}\n</script>`;
 });
 fs.writeFileSync(OUT, html);
+fs.writeFileSync(path.join(__dirname, 'index.html'), html); // cho GitHub Pages
 console.log(`Đã tạo ${path.basename(OUT)} (${(fs.statSync(OUT).size / 1024).toFixed(0)} KB)`);

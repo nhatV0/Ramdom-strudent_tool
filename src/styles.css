@@ -298,3 +298,6 @@ kbd { background: rgba(255,255,255,.15); border-radius: 6px; padding: 1px 7px; f
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Ảnh thật: nến đã tắt thì tối hẳn */
+.t-candle .item.out .spr img { filter: grayscale(1) brightness(.35); }
