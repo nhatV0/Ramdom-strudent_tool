@@ -263,16 +263,24 @@
     renderSecret();
   }
 
+  const ICON_SPRITE = { candle: 'ghost', space: 'rocket', hunter: 'hunter', claw: 'toy', balloon: 'balloon', duck: 'duck' };
+  function themeIcon(k) {
+    const key = ICON_SPRITE[k];
+    return window.Sprites.hasAsset(key) ? window.Sprites.sprite(key) : THEMES[k].icon;
+  }
   function renderThemeTabs() {
     $('themeTabs').innerHTML = THEME_KEYS.map((k, i) =>
-      `<button class="theme-tab" data-key="${k}" title="Phím ${i + 1}"><span class="ico">${THEMES[k].icon}</span>${THEMES[k].name}</button>`).join('');
+      `<button class="theme-tab" data-key="${k}" title="Phím ${i + 1}"><span class="ico">${themeIcon(k)}</span>${THEMES[k].name}</button>`).join('');
   }
 
   /** Dựng sân chờ (chưa bấm gọi) để giáo viên thấy chủ đề. */
+  const SAMPLE = ['An', 'Bình', 'Chi', 'Dũng', 'Hà', 'Huy', 'Lan', 'Minh'].map((name, i) => ({ id: -1 - i, name }));
   function preview() {
-    if (running || !state.students.length) return;
+    if (running) return;
     const theme = THEMES[state.theme];
-    const pool = shuffle(available().length ? available() : state.students).slice(0, theme.cap);
+    // Chưa có danh sách: vẽ sân với tên mẫu để thấy nhân vật
+    const src = state.students.length ? (available().length ? available() : state.students) : SAMPLE;
+    const pool = shuffle(src).slice(0, theme.cap);
     const noop = () => {};
     theme.run({ stage: $('stage'), pool, winner: pool[0], duration: 0, preview: true, sfx: { tick: noop, whoosh: noop, pop: noop, bang: noop, win: noop } })
       .catch((e) => console.error(e));
@@ -378,11 +386,11 @@
     const info = window.Sprites.ASSET_INFO[key];
     const url = await window.Sprites.fileToDataUrl(f, info.bg ? 1600 : 512);
     if (!window.Sprites.setCustom(key, url)) toast('Bộ nhớ trình duyệt đầy, hãy dùng ảnh nhỏ hơn');
-    renderAssets(); preview();
+    renderAssets(); renderThemeTabs(); render(); preview();
   });
   $('assetList').addEventListener('click', (e) => {
     const key = e.target.dataset && e.target.dataset.reset;
-    if (key) { window.Sprites.setCustom(key, null); renderAssets(); preview(); }
+    if (key) { window.Sprites.setCustom(key, null); renderAssets(); renderThemeTabs(); render(); preview(); }
   });
 
   // Bí mật
