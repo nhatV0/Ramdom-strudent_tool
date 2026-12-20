@@ -93,8 +93,9 @@ button { font: inherit; cursor: pointer; }
 .stage-empty {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   align-items: center; justify-content: center; text-align: center; gap: 8px;
-  font-size: 22px; z-index: 8; background: rgba(10,8,30,.55); text-shadow: 0 2px 6px #000;
+  font-size: 22px; z-index: 5000; background: rgba(10,8,30,.55); text-shadow: 0 2px 6px #000;
 }
+.sample-row { font-size: 17px; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
 .stage-empty .big { font-size: 40px; font-weight: 800; margin: 0; }
 
 /* ---------- Màn công bố ---------- */

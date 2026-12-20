@@ -25,6 +25,10 @@
       <p class="big">Chưa có danh sách lớp</p>
       <p>Bấm <b>⚙️ Cài đặt</b> để dán tên hoặc nhập file Excel.</p>
       <button class="btn primary" id="openSettingsEmpty">Thêm danh sách lớp</button>
+      <p class="sample-row">Chưa có file? Tải mẫu về, điền tên rồi nhập lại:
+        <button class="btn small" data-sample="xlsx">📥 Mẫu Excel</button>
+        <button class="btn small" data-sample="csv">📥 Mẫu CSV</button>
+      </p>
     </div>
   </section>
   <aside class="side">
@@ -66,6 +70,10 @@
       <label class="btn" for="fileInput">📄 Nhập file Excel</label>
       <input id="fileInput" type="file" accept=".xlsx,.xls,.csv,.txt,.ods" hidden>
       <button id="saveNames" class="btn primary">Lưu danh sách</button>
+    </div>
+    <div class="row">
+      <button class="btn small" data-sample="xlsx">📥 Tải file Excel mẫu</button>
+      <button class="btn small" data-sample="csv">📥 Tải file CSV mẫu</button>
     </div>
     <p id="importMsg" class="muted" aria-live="polite"></p>
 

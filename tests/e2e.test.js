@@ -142,6 +142,26 @@ test('đổi chủ đề bằng nút bấm (màn hình cảm ứng)', async () =
   await page.close();
 });
 
+test('tải file Excel và CSV mẫu, nhập lại được', async () => {
+  const { page } = await openPage();
+  assert.ok(await page.isVisible('#stageEmpty [data-sample="xlsx"]'), 'màn bắt đầu có nút tải mẫu');
+  for (const type of ['xlsx', 'csv']) {
+    const where = type === 'xlsx' ? '#stageEmpty' : '#settings';
+    if (type === 'csv') await page.click('#settingsBtn');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click(`${where} [data-sample="${type}"]`)]);
+    assert.strictEqual(dl.suggestedFilename(), 'danh-sach-lop-mau.' + type);
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mau-')), dl.suggestedFilename());
+    await dl.saveAs(file);
+    if (type === 'xlsx') await page.click('#settingsBtn');
+    await page.evaluate(() => { window.__goiten.state.students.length = 0; });
+    await page.setInputFiles('#fileInput', file);
+    await page.waitForFunction(() => window.__goiten.state.students.length === 10);
+    assert.strictEqual(await page.evaluate(() => window.__goiten.state.students[0].name), 'Nguyễn Văn An');
+    await page.click('#closeSettings');
+  }
+  await page.close();
+});
+
 test('danh sách được lưu lại khi mở lại trang', async () => {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
