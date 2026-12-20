@@ -225,7 +225,7 @@
     const pool = shuffle([winner, ...shuffle(others).slice(0, theme.cap - 1)]);
     const duration = FAST ? 300 : state.duration * 1000;
     try {
-      await theme.run({ stage: $('stage'), pool, winner, duration, sfx });
+      await theme.run({ stage: $('stage'), pool, winner, duration, sfx, students: state.students.slice(), called: new Set(state.noRepeat ? state.called : []) });
     } catch (e) {
       console.error(e);
     }
@@ -234,11 +234,12 @@
     render();
     running = false;
     $('goBtn').disabled = false;
-    showReveal(theme.lead, winner.name);
+    showReveal(theme.lead, winner.name, theme.icon);
   }
 
   // ---------------- Màn công bố ----------------
-  function showReveal(lead, name) {
+  function showReveal(lead, name, icon) {
+    $('revealIcon').textContent = icon || '🎉';
     $('revealLead').textContent = lead;
     $('revealName').textContent = name;
     $('reveal').hidden = false;
@@ -249,6 +250,9 @@
     const maxW = window.innerWidth * 0.92;
     while (nameEl.scrollWidth > maxW && size > 30) { size *= 0.92; nameEl.style.fontSize = size + 'px'; }
     $('revealName').style.animation = 'none';
+    $('revealIcon').style.animation = 'none';
+    void $('revealIcon').offsetWidth;
+    $('revealIcon').style.animation = '';
     void $('revealName').offsetWidth;
     $('revealName').style.animation = '';
     sfx.win();
@@ -302,7 +306,7 @@
     renderSecret();
   }
 
-  const ICON_SPRITE = { candle: 'ghost', space: 'rocket', hunter: 'hunter', claw: 'toy', balloon: 'balloon', duck: 'duck' };
+  const ICON_SPRITE = { candle: 'ghost', space: 'rocket', hunter: 'hunter', claw: 'toy', balloon: 'balloon', duck: 'duck', dice: 'dice', fish: 'fish' };
   function themeIcon(k) {
     const key = ICON_SPRITE[k];
     return window.Sprites.hasAsset(key) ? window.Sprites.sprite(key) : THEMES[k].icon;
@@ -321,7 +325,7 @@
     const src = state.students.length ? (available().length ? available() : state.students) : SAMPLE;
     const pool = shuffle(src).slice(0, theme.cap);
     const noop = () => {};
-    theme.run({ stage: $('stage'), pool, winner: pool[0], duration: 0, preview: true, sfx: { tick: noop, whoosh: noop, pop: noop, bang: noop, win: noop } })
+    theme.run({ stage: $('stage'), pool, winner: pool[0], duration: 0, preview: true, students: state.students.length ? state.students : SAMPLE, called: new Set(state.called), sfx: { tick: noop, whoosh: noop, pop: noop, bang: noop, win: noop } })
       .catch((e) => console.error(e));
   }
 
@@ -481,7 +485,7 @@
       if (e.target.tagName === 'BUTTON' && e.key === 'Enter') return;
       e.preventDefault();
       go();
-    } else if (/^[1-6]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    } else if (/^[1-8]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
       setTheme(THEME_KEYS[+e.key - 1]);
     } else if (e.key === 'f' || e.key === 'F') {
       toggleFullscreen();

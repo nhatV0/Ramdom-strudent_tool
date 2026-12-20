@@ -116,15 +116,15 @@ test('bấm 3 lần vào tiêu đề mở bảng bí mật', async () => {
   await page.close();
 });
 
-test('cả 6 chủ đề chạy không lỗi, kể cả lớp đông', async () => {
+test('cả 8 chủ đề chạy không lỗi, kể cả lớp đông', async () => {
   const { page, errors } = await openPage();
   await addNames(page, Array.from({ length: 45 }, (_, i) => 'Nguyễn Thị Học Sinh ' + (i + 1)));
-  for (let k = 1; k <= 6; k++) {
+  for (let k = 1; k <= 8; k++) {
     await page.keyboard.press(String(k));
     const name = await callOnce(page);
     assert.match(name, /Học Sinh \d+/);
   }
-  assert.strictEqual((await page.textContent('#counter')).trim(), 'Còn 39/45');
+  assert.strictEqual((await page.textContent('#counter')).trim(), 'Còn 37/45');
   assert.deepStrictEqual(errors, []);
   await page.close();
 });
@@ -132,13 +132,13 @@ test('cả 6 chủ đề chạy không lỗi, kể cả lớp đông', async () 
 test('đổi chủ đề bằng nút bấm (màn hình cảm ứng)', async () => {
   const { page } = await openPage();
   await addNames(page, ['An', 'Bình', 'Cường']);
-  for (const key of ['space', 'hunter', 'claw', 'balloon', 'duck', 'candle']) {
+  for (const key of ['space', 'hunter', 'claw', 'balloon', 'duck', 'dice', 'fish', 'candle']) {
     await page.click(`.theme-tab[data-key="${key}"]`);
     assert.strictEqual(await page.getAttribute(`.theme-tab[data-key="${key}"]`, 'aria-pressed'), 'true');
     assert.ok(await page.$eval('#stage', (el, k) => el.classList.contains('t-' + k), key));
   }
   await page.setViewportSize({ width: 800, height: 1000 }); // máy tính bảng dựng đứng
-  assert.ok(await page.isVisible('.theme-tab[data-key="duck"]'));
+  assert.ok(await page.isVisible('.theme-tab[data-key="fish"]'));
   await page.close();
 });
 
