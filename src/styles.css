@@ -354,7 +354,7 @@ kbd { background: rgba(255,255,255,.15); border-radius: 6px; padding: 1px 7px; f
 .t-fish .bg { background: linear-gradient(#6cc04a 0 22%, #3aa7e0 22% 80%, #6cc04a 80%); }
 .fisher { z-index: 40; }
 .fisher .spr { position: relative; }
-.rod-tip { position: absolute; left: 96.7%; top: 5.3%; width: 1px; height: 1px; }
+.rod-tip { position: absolute; left: 96%; top: 13%; width: 1px; height: 1px; }
 .fish-line { position: absolute; inset: 0; z-index: 30; pointer-events: none; overflow: visible; }
 .fish-line path { fill: none; stroke: rgba(255,255,255,.9); stroke-width: 2; }
 .bobber { position: absolute; z-index: 31; transform: translate(-50%, -50%); border-radius: 50%; background: linear-gradient(#e83a3a 50%, #fff 50%); box-shadow: 0 0 0 2px #0003; }
@@ -365,3 +365,5 @@ kbd { background: rgba(255,255,255,.15); border-radius: 6px; padding: 1px 7px; f
 .splash-spr > img, .splash-spr > svg { width: 100%; height: 100%; object-fit: contain; display: block; }
 .t-dice .pop-text { font-size: clamp(56px, 10vw, 150px); -webkit-text-stroke: 3px #c2185b; z-index: 3100; }
 .t-fish .pop-text { font-size: clamp(30px, 4.4vw, 64px); }
+.die.cube .spr > b.dice-num { inset: auto; left: 5%; top: 33%; width: 44%; height: 58%; transform: skewY(19deg); color: #3a2a1a; }
+.die.cube.win .dice-num { color: #e0453a; }

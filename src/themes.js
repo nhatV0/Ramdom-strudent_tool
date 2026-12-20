@@ -833,9 +833,10 @@
       if (stt < 1) stt = 1;
       const ds = clamp(Math.min(W * 0.24, H * 0.42), 90, 300);
       const cy = H * 0.4;
+      const cube = hasAsset('dice') && !window.Sprites.hasCustom('dice');   // ảnh Nano Banana: khối 3D, số nằm trên mặt trái
       const mk = (x, cap) => {
         const el = addItem(field, x, cy, ds, ds,
-          sprite('dice') + `<b class="dice-num" style="font-size:${ds * 0.55}px">?</b>`, cap, 'die');
+          sprite('dice') + `<b class="dice-num" style="font-size:${ds * (cube ? 0.4 : 0.55)}px">?</b>`, cap, cube ? 'die cube' : 'die');
         labelVars(el, ds * 1.4, ds * 1.3);
         return el;
       };
@@ -948,12 +949,13 @@
       const surf = H * 0.24;                       // mép nước phía trên
       const fs = clamp(Math.min(W, H) * 0.16, 50, 150);
       const fh = fs * 0.6;
-      const area = { x0: W * 0.12, x1: W * 0.94, y0: surf + fh * 1.1, y1: H * 0.78 - fh * 0.3 };
+      const fhH = clamp(H * 0.3, 110, 300);
+      const fisherY = Math.max(fhH * 0.52, surf - fhH * 0.42);
+      const area = { x0: W * 0.12, x1: W * 0.94, y0: Math.max(surf + fh * 1.1, fisherY + fhH * 0.5 + fh * 0.5), y1: H * 0.78 - fh * 0.3 };
       field.style.setProperty('--label-size', Math.round(clamp(fs * 0.2, 13, 26)) + 'px');
 
       // Người câu và cần câu
-      const fhH = clamp(H * 0.3, 110, 300);
-      const fisher = addActor(field, 'fisher', fhH * 0.8, fhH, W * 0.1, Math.max(fhH * 0.52, surf - fhH * 0.42), 'fisher');
+      const fisher = addActor(field, 'fisher', fhH * 0.95, fhH, W * 0.1, fisherY, 'fisher');
       const fSpr = fisher.querySelector('.bob');
       fSpr.style.transformOrigin = '40% 90%';
       const tip = document.createElement('i');
