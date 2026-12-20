@@ -21,7 +21,13 @@
     dart:       { label: 'Phi tiêu',       theme: 'Bóng bay' },
     bg_balloon: { label: 'Nền bầu trời',   theme: 'Bóng bay', bg: true },
     duck:       { label: 'Con vịt',        theme: 'Đua vịt' },
-    bg_duck:    { label: 'Nền mặt nước',   theme: 'Đua vịt', bg: true },
+    bg_duck:    { label: 'Nền mặt nước',   theme: 'Đua vịt, Câu cá', bg: true },
+    dice:       { label: 'Xúc xắc trống',  theme: 'Xúc xắc' },
+    bg_dice:    { label: 'Nền bàn xúc xắc', theme: 'Xúc xắc', bg: true },
+    fisher:     { label: 'Người câu cá',   theme: 'Câu cá' },
+    fish:       { label: 'Con cá',         theme: 'Câu cá', tint: true },
+    bait:       { label: 'Lưỡi câu, mồi',  theme: 'Câu cá' },
+    splash:     { label: 'Nước bắn',       theme: 'Câu cá' },
   };
 
   const COLORS = ['#ff5c7a', '#ffb02e', '#ffe14d', '#5ee07a', '#38c6ff', '#7a7dff', '#c86bff', '#ff7ad9', '#3fe0c5', '#ff8a4c'];
@@ -39,6 +45,11 @@
     balloon: (c) => `<svg viewBox="0 0 80 130"><path d="M40 92q-6 14 2 24t-2 14" fill="none" stroke="#666" stroke-width="2"/><ellipse cx="40" cy="44" rx="34" ry="42" fill="${c}"/><path d="M34 86h12l-6 8z" fill="${c}"/><ellipse cx="28" cy="28" rx="7" ry="12" fill="#fff" opacity=".4"/></svg>`,
     dart: () => `<svg viewBox="0 0 100 30"><path d="M0 15l18-5v10z" fill="#999"/><rect x="18" y="12" width="50" height="6" rx="2" fill="#555"/><path d="M68 15l30-14-8 14 8 14z" fill="#ff5c7a"/></svg>`,
     duck: () => `<svg viewBox="0 0 120 90"><ellipse cx="58" cy="62" rx="44" ry="22" fill="#ffd93b"/><circle cx="86" cy="32" r="20" fill="#ffd93b"/><path d="M104 30l14 4-14 6z" fill="#ff8a1f"/><circle cx="92" cy="27" r="4" fill="#222"/><path d="M36 54q14 16 34 2" fill="none" stroke="#e6b800" stroke-width="5" stroke-linecap="round"/><path d="M0 78q15-8 30 0t30 0 30 0 30 0v12H0z" fill="#2a8fd6" opacity=".8"/></svg>`,
+    dice: () => `<svg viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="20" fill="#fff" stroke="#c9c2e8" stroke-width="4"/><rect x="12" y="12" width="76" height="70" rx="16" fill="#f6f3ff"/></svg>`,
+    fisher: () => `<svg viewBox="0 0 120 150"><circle cx="45" cy="28" r="16" fill="#f2c29b"/><path d="M26 24q19-22 38 0z" fill="#2f6db5"/><rect x="24" y="20" width="44" height="6" rx="3" fill="#1f4f8a"/><rect x="30" y="44" width="32" height="50" rx="10" fill="#e0573b"/><rect x="32" y="94" width="11" height="44" rx="5" fill="#3b4a6b"/><rect x="49" y="94" width="11" height="44" rx="5" fill="#3b4a6b"/><path d="M58 60 116 8" stroke="#7a5230" stroke-width="5" stroke-linecap="round"/></svg>`,
+    fish: (c) => `<svg viewBox="0 0 120 70"><path d="M8 35 28 14v42z" fill="${c}"/><ellipse cx="66" cy="35" rx="44" ry="26" fill="${c}"/><ellipse cx="72" cy="44" rx="28" ry="12" fill="#fff" opacity=".35"/><circle cx="92" cy="28" r="6" fill="#fff"/><circle cx="94" cy="28" r="3" fill="#222"/><path d="M104 40q-6 4-10 0" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M56 12q10-10 20 0" fill="${c}" stroke="#0002" stroke-width="2"/></svg>`,
+    bait: () => `<svg viewBox="0 0 40 60"><path d="M20 0v34a10 10 0 1 1-10-10" fill="none" stroke="#9aa3ad" stroke-width="4" stroke-linecap="round"/><path d="M8 22q6-8 12 0t12 0" fill="none" stroke="#e77f9b" stroke-width="6" stroke-linecap="round"/></svg>`,
+    splash: () => `<svg viewBox="0 0 100 60"><path d="M10 58q10-30 20-10 6-40 20-6 10-34 20 4 10-26 20 12z" fill="#bfe9ff" stroke="#fff" stroke-width="3"/></svg>`,
   };
 
   const STORE_KEY = 'goiten.assets.v1';

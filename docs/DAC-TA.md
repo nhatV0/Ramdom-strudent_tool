@@ -14,7 +14,7 @@ Giáo viên chiếu trang lên máy chiếu, bấm một nút (hoặc phím các
 | Màn công bố | Tên chữ rất to, pháo giấy, phím cách để gọi tiếp. |
 | Hình nhân vật | Mọi nhân vật đang là hình tạm. Vào Cài đặt → Hình nhân vật để tải ảnh vẽ bằng Nano Banana lên, hoặc đặt file vào `src/assets/` rồi chạy `npm run build`. Xem `docs/HINH-NHAN-VAT.md`. |
 
-## Sáu chủ đề
+## Tám chủ đề
 | Chủ đề | Màn chơi | Kết thúc | Nhân vật cần vẽ |
 |---|---|---|---|
 | Nến ma | Nến xếp quanh một bàn tròn. Bóng ma lượn vào, hít hơi rồi thổi "phù phù" 2 đến 3 lượt; lửa ngả theo gió, chao đảo rồi tắt, bốc khói. | Ngọn nến cuối cùng bừng sáng, ma sợ hãi bay mất. | `ghost`, `candle`, `bg_candle` |
@@ -23,8 +23,12 @@ Giáo viên chiếu trang lên máy chiếu, bấm một nút (hoặc phím các
 | Gắp thú | Gấu bông rơi vào thùng, va chạm và lăn theo vật lý. Móc gắp đi qua lại, đung đưa. | Móc thả xuống gắp một con, các con khác lăn lấp chỗ, thả vào cửa ra. | `claw`, `toy`, `bg_claw` |
 | Bóng bay | Bóng bay từ dưới lên, đung đưa. Phi tiêu bay vòng cung bắn nổ từng quả, "BÙM!", các quả bên cạnh bị dội. | Quả cuối cùng bay ra giữa màn hình. | `balloon`, `dart`, `bg_balloon` |
 | Đua vịt | Tối đa 8 con vịt đua, nhấp nhô, té nước, lộ biểu cảm cố sức; thỉnh thoảng một con lặn xuống rồi trồi lên. | Con về đích đầu tiên nhảy lên ăn mừng. | `duck`, `bg_duck` |
+| Xúc xắc | Gọi theo số thứ tự (STT) trong danh sách. Hai xúc xắc 10 mặt (0 đến 9): lăn hàng chục trước, rồi hàng đơn vị, số đổi nhanh rồi chậm dần. Ra số không có (00, lớn hơn sĩ số) hoặc bạn đã được gọi thì "BÙM!" và lăn lại. | Hai xúc xắc dừng ở STT của em được gọi, bảng hiện số và tên. | `dice`, `bg_dice` |
+| Câu cá | Dùng lại nền sông của Đua vịt. Người câu đứng trên bờ quăng mồi, phao nhấp nháy, cần rung; tối đa 8 con cá bơi lượn, rỉa mồi, trồi nửa đầu lên mặt nước. | Ngẫu nhiên 1 trong 3 kết: cá khác lao vào giành mồi; mồi nhả con này đuổi con kia; hoặc câu dính một con nhưng nó vùng vẫy giật mồi chạy thoát, quăng lại mới trúng. Cá trúng bị kéo lên khỏi nước. | `fisher`, `fish`, `bait`, `splash`, `bg_duck` |
 
-Lớp đông thì mỗi màn chỉ hiện một nhóm ngẫu nhiên (nến 16, bóng 24, hành tinh và bụi cây 20, thú bông 18, vịt 8), luôn có em sẽ được gọi, để chữ đủ to trên máy chiếu.
+Mọi chủ đề đều có emoji biểu cảm bật lên trên nhân vật (nến sợ hãi, phi thuyền hồi hộp, thú bông la hét, cá bị câu hoảng hốt...). Màn công bố có biểu tượng của chủ đề cỡ lớn phía trên tên.
+
+Lớp đông thì mỗi màn chỉ hiện một nhóm ngẫu nhiên (nến 16, bóng 24, hành tinh và bụi cây 20, thú bông 18, vịt và cá 8; xúc xắc dùng cả lớp), luôn có em sẽ được gọi, để chữ đủ to trên máy chiếu.
 
 ## Kiểm thử tự động
-`npm test` chạy Playwright: nhập file Excel, gọi hết lớp không trùng, chỉ định bí mật đúng em, chạy đủ 6 chủ đề không lỗi.
+`npm test` chạy Playwright: nhập file Excel, gọi hết lớp không trùng, chỉ định bí mật đúng em, chạy đủ 8 chủ đề không lỗi.

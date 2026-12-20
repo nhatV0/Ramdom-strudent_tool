@@ -33,6 +33,12 @@ Gemini đôi khi trả nền trắng thay vì trong suốt. Khi đó dùng công
 | `dart` | Bóng bay | A small dart, **pointing to the right**, side view |
 | `bg_balloon` | Bóng bay | Bright blue sky with soft white clouds, empty center, 16:9 |
 | `duck` | Đua vịt | A yellow rubber duck swimming, side view **facing right**, small water splash |
-| `bg_duck` | Đua vịt | Top-down view of a calm blue river with gentle waves, 16:9 |
+| `bg_duck` | Đua vịt, Câu cá | Top-down view of a calm blue river with gentle waves, 16:9 |
+| `dice` | Xúc xắc | A blank white rounded cube die, front view, **no dots or numbers on the front face** (trang tự viết số 0 đến 9 lên mặt) |
+| `bg_dice` | Xúc xắc | A green felt game table seen from above, soft spotlight in the center, empty middle, 16:9 |
+| `fisher` | Câu cá | A cheerful cartoon kid fisher standing, full body, side view facing right, holding a fishing rod **raised up to the top-right corner** (đầu cần ở góc trên bên phải ảnh) |
+| `fish` | Câu cá | A cute round cartoon fish, side view **facing right**, single color. Trang tự đổi màu. |
+| `bait` | Câu cá | A small fishing hook with a pink worm, simple, vertical |
+| `splash` | Câu cá | A cartoon water splash, white and light blue, wide shape |
 
-Phi thuyền, phi tiêu và con vịt cần quay mặt sang phải vì trang tự xoay chúng theo hướng bay.
+Phi thuyền, phi tiêu, con vịt và con cá cần quay mặt sang phải vì trang tự xoay chúng theo hướng bay.

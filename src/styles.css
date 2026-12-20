@@ -28,7 +28,7 @@ button { font: inherit; cursor: pointer; }
 }
 .title { margin: 0; font-size: 28px; white-space: nowrap; user-select: none; cursor: default; }
 .spacer { flex: 1; }
-.theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .theme-tab {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   min-height: 72px; padding: 6px 4px;
@@ -107,9 +107,11 @@ button { font: inherit; cursor: pointer; }
 }
 .confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .reveal-card { position: relative; text-align: center; padding: 20px 40px; max-width: 96vw; }
-.reveal-lead { font-size: clamp(22px, 3vw, 40px); color: var(--muted); margin: 0 0 10px; }
+.reveal-icon { font-size: clamp(70px, 12vw, 160px); line-height: 1; animation: iconBounce 1s cubic-bezier(.2,1.6,.4,1); filter: drop-shadow(0 8px 12px rgba(0,0,0,.5)); }
+@keyframes iconBounce { 0% { transform: scale(0) rotate(-30deg); } 60% { transform: scale(1.2) rotate(10deg); } 100% { transform: scale(1) rotate(0); } }
+.reveal-lead { font-size: clamp(26px, 3.6vw, 48px); color: var(--muted); margin: 0 0 10px; }
 .reveal-name {
-  font-size: clamp(56px, 11vw, 200px); font-weight: 900; line-height: 1.05; margin: 0;
+  font-size: clamp(64px, 13vw, 240px); font-weight: 900; line-height: 1.05; margin: 0;
   color: var(--accent);
   text-shadow: 0 6px 0 rgba(0,0,0,.4), 0 0 40px rgba(255, 204, 51, .5);
   animation: popName .7s cubic-bezier(.2, 1.6, .4, 1);
@@ -324,7 +326,7 @@ kbd { background: rgba(255,255,255,.15); border-radius: 6px; padding: 1px 7px; f
   .main { flex-direction: column; }
   .side { width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
   .history, .side-title, .hint { display: none; }
-  .theme-grid { order: 2; width: 100%; grid-template-columns: repeat(6, 1fr); }
+  .theme-grid { order: 2; width: 100%; grid-template-columns: repeat(4, 1fr); }
   .theme-tab { min-height: 60px; font-size: 12px; }
   .go-btn { font-size: 28px; padding: 14px 24px; flex: 1; }
   .title { font-size: 20px; }
@@ -333,3 +335,33 @@ kbd { background: rgba(255,255,255,.15); border-radius: 6px; padding: 1px 7px; f
   * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 
+
+.emote-f { position: absolute; z-index: 2900; pointer-events: none; transform: translate(-50%, -100%); filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+
+/* Xúc xắc */
+.t-dice .bg { background: radial-gradient(ellipse at 50% 40%, #2f8a57, #145233 70%, #0c3420); }
+.die .spr > b.dice-num { position: absolute; inset: 0 0 8% 0; display: grid; place-items: center; font-weight: 900; color: #2b2350; font-family: inherit; line-height: 1; }
+.die.rolling .dice-num { color: #7a6bd0; }
+.die.win .dice-num { color: #e0453a; }
+.die .spr > img, .die .spr > svg { filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
+.dice-board { position: absolute; left: 50%; transform: translateX(-50%); padding: .25em .8em; border-radius: 16px; background: rgba(0,0,0,.55); color: #fff; font-weight: 800; white-space: nowrap; text-align: center; z-index: 50; max-width: 96%; overflow: hidden; text-overflow: ellipsis; }
+.dice-board b { color: #ffd23f; }
+.dice-board.bad { background: rgba(170,30,30,.85); }
+.dice-board.good { background: var(--accent); color: var(--accent-ink); }
+.dice-board.good b { color: inherit; }
+
+/* Câu cá */
+.t-fish .bg { background: linear-gradient(#6cc04a 0 22%, #3aa7e0 22% 80%, #6cc04a 80%); }
+.fisher { z-index: 40; }
+.fisher .spr { position: relative; }
+.rod-tip { position: absolute; left: 96.7%; top: 5.3%; width: 1px; height: 1px; }
+.fish-line { position: absolute; inset: 0; z-index: 30; pointer-events: none; overflow: visible; }
+.fish-line path { fill: none; stroke: rgba(255,255,255,.9); stroke-width: 2; }
+.bobber { position: absolute; z-index: 31; transform: translate(-50%, -50%); border-radius: 50%; background: linear-gradient(#e83a3a 50%, #fff 50%); box-shadow: 0 0 0 2px #0003; }
+.bait { z-index: 32; }
+.fishy .flip { display: block; width: 100%; height: 100%; }
+.fishy .flip > img, .fishy .flip > svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+.splash-spr { position: absolute; z-index: 35; transform: translate(-50%, -80%); pointer-events: none; }
+.splash-spr > img, .splash-spr > svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+.t-dice .pop-text { font-size: clamp(56px, 10vw, 150px); -webkit-text-stroke: 3px #c2185b; z-index: 3100; }
+.t-fish .pop-text { font-size: clamp(30px, 4.4vw, 64px); }

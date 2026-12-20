@@ -1,4 +1,4 @@
-/* Sáu chủ đề màn chơi, chuyển động bằng GSAP (nhúng sẵn trong src/vendor).
+/* Tám chủ đề màn chơi, chuyển động bằng GSAP (nhúng sẵn trong src/vendor).
  * Mỗi chủ đề có: name, icon, lead (câu dẫn ở màn công bố), cap (số em tối đa hiện cùng lúc),
  * và run(ctx) trả về Promise khi màn chơi xong.
  * ctx = { stage, pool: [{id,name}], winner: {id,name}, duration (ms), sfx, preview }
@@ -26,7 +26,7 @@
   let runToken = 0;
 
   /** Dọn sân, dừng mọi chuyển động cũ, gắn lớp chủ đề, vẽ nền. */
-  function setup(ctx, key, NAT) {
+  function setup(ctx, key, NAT, bgKey) {
     const { stage } = ctx;
     const token = ++runToken;
     stage.querySelectorAll('.bg, .field, .flash').forEach((n) => {
@@ -36,7 +36,7 @@
     stage.className = 'stage t-' + key;
     const bg = document.createElement('div');
     bg.className = 'bg';
-    const bgUrl = assetUrl('bg_' + key);
+    const bgUrl = assetUrl('bg_' + (bgKey || key));
     if (bgUrl) bg.innerHTML = `<img src="${bgUrl}" alt="">`;
     const field = document.createElement('div');
     field.className = 'field';
@@ -133,6 +133,21 @@
       .fromTo(t, { scale: 0.2, opacity: 0, rotation: rand(-15, 15) }, { scale: 1, opacity: 1, duration: 0.18, ease: 'back.out(3)' })
       .to(t, { y: -30, opacity: 0, duration: dur || 0.6, ease: 'power1.in' }, '+=0.25');
   }
+
+  /** Biểu cảm emoji bật lên trên đầu nhân vật. */
+  function emote(field, x, y, text, size) {
+    const e = document.createElement('div');
+    e.className = 'emote-f';
+    e.textContent = text;
+    e.style.left = x + 'px';
+    e.style.top = y + 'px';
+    e.style.fontSize = clamp(size || 36, 22, 80) + 'px';
+    field.append(e);
+    gsap.timeline({ onComplete: () => e.remove() })
+      .fromTo(e, { scale: 0, y: 0 }, { scale: 1, y: -16, duration: 0.22, ease: 'back.out(3)' })
+      .to(e, { opacity: 0, y: -40, duration: 0.4 }, '+=0.5');
+  }
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
   /** Thời gian giữa các lần loại: đều, chậm lại ở vài lần cuối cho hồi hộp. Đơn vị: phần của tổng. */
   function elimSchedule(m) {
@@ -254,6 +269,7 @@
         // Thổi phù phù
         const mouth = { x: gx + dir * gs * 0.35, y: gy };
         popText(field, mouth.x + dir * gs * 0.2, mouth.y - gs * 0.45, b === blows - 1 ? 'PHÙÙÙ!' : 'Phù phù!', 'puff-text');
+        emote(field, gx - dir * gs * 0.3, gy - gs * 0.5, pick(['😈', '😤', '👻']), gs * 0.3);
         ctx.sfx.whoosh();
         gsap.timeline().to(gSpr, { scaleY: 0.88, scaleX: dir * 1.15, duration: T(0.15) }).to(gSpr, { scaleY: 1, scaleX: dir, duration: T(0.6), ease: 'elastic.out(1,0.4)' });
         wind(field, mouth, { x: cx, y: cy - ry * 0.5 }, T(0.8));
@@ -263,6 +279,7 @@
           const lean = clamp((c.x - gx) / W * 120, -40, 40);
           if (hit.includes(c)) {
             c.idle.pause();
+            if (Math.random() < 0.6) emote(field, c.x, c.y - cs * 0.3, pick(['😱', '😨', '🥶', '😵']), cs * 0.4);
             gsap.timeline()
               .to(c.flame, { skewX: lean, rotation: lean * 0.6, scaleY: 0.7, duration: T(0.12), delay: T(Math.hypot(c.x - gx, c.y - gy) / W * 0.5) })
               .to(c.flame, { skewX: lean * 0.4, scaleY: 0.9, duration: T(0.08), repeat: 3, yoyo: true })
@@ -287,7 +304,8 @@
       gsap.to(win.flame, { scale: 1.6, skewX: 0, rotation: 0, duration: 0.5, ease: 'back.out(3)' });
       gsap.to(win.glow, { scale: 2.2, opacity: 1, duration: 0.5 });
       markWinner(win.el, 1.25);
-      popText(field, pos(ghost).x, pos(ghost).y - gs * 0.5, '!!', 'puff-text');
+      emote(field, win.x, win.y - cs * 0.5, '😎', cs * 0.6);
+      emote(field, pos(ghost).x, pos(ghost).y - gs * 0.5, '😱', gs * 0.35);
       gsap.to(ghost, { left: W + gs, top: -gs, duration: 0.9, ease: 'power2.in', delay: 0.2 });
       await wait(1100);
     },
@@ -379,6 +397,7 @@
         cur = to;
         it.classList.add('active');
         prev = it;
+        if (Math.random() < 0.5) emote(field, c.x + ps * 0.4, c.y - ps * 0.5, pick(['😮', '😲', '🙏', '😬']), ps * 0.45);
         ctx.sfx.tick(400 + k * 20);
       }
       // Đáp xuống
@@ -390,6 +409,7 @@
       burst(field, wp.x, wp.y - ps * 0.3, 'dust', 12, ['#d8d0ff', '#ffffff', '#ffd86b'], ps * 0.6, true);
       ctx.sfx.pop();
       markWinner(win, 1.35);
+      emote(field, wp.x + ps * 0.5, wp.y - ps * 0.6, '🤩', ps * 0.7);
       items.forEach((it, i) => { if (i !== winIdx) it.classList.add('out'); });
       await wait(900);
     },
@@ -427,7 +447,7 @@
         const p = pos(it);
         const e = document.createElement('div');
         e.className = 'eyes';
-        e.textContent = '👀';
+        e.textContent = pick(['👀', '🙈', '😰', '🤫', '😬']);
         e.style.left = p.x + rand(-bw * 0.2, bw * 0.2) + 'px';
         e.style.top = p.y - bw * 0.35 + 'px';
         e.style.fontSize = bw * 0.3 + 'px';
@@ -475,6 +495,7 @@
       popText(field, wp.x, wp.y - bw * 0.6, 'PẰNG!', 'bang-text', 0.8);
       ctx.sfx.bang();
       rustle(win, true);
+      emote(field, wp.x, wp.y - bw * 0.5, '🙀', bw * 0.5);
       burst(field, wp.x, wp.y - bw * 0.2, 'leaf', 20, ['#2f7d1f', '#4bb33f', '#79d36b'], g.size);
       gsap.to(cross, { opacity: 0, duration: 0.4, delay: 0.3 });
       markWinner(win, 1.3);
@@ -554,6 +575,8 @@
       await gsap.to(claw, { left: () => win.x, top: () => win.y - r - cw * 0.55, duration: T(1.1), ease: 'power1.in' });
       await gsap.to(cSpr, { scaleX: 0.72, duration: T(0.3) });
       win.held = true;
+      emote(machine, win.x, win.y - r, '😱', r * 0.9);
+      bodies.forEach((b) => { if (b !== win && Math.random() < 0.4) emote(machine, b.x, b.y - r, pick(['😮', '👋', '😆', '😢']), r * 0.7); });
       // Kéo lên, gấu đi theo, các bạn khác lăn xuống lấp chỗ
       const follow = () => { win.x = pos(claw).x; win.y = pos(claw).y + cw * 0.55 + r; win.vx = 0; win.vy = 0; };
       gsap.ticker.add(follow);
@@ -565,6 +588,7 @@
       win.held = false;           // rơi xuống cửa ra
       win.free = true;
       await wait(700);
+      emote(machine, win.x, win.y - r, '🥳', r);
       ctx.sfx.pop();
       running = false;
       markWinner(win.el, 1.3);
@@ -665,6 +689,7 @@
         gsap.to(it.querySelector('.label'), { y: H, rotation: rand(-40, 40), opacity: 0, duration: 1.2, ease: 'power2.in' });
         burst(field, target.x, target.y, 'shard', 10, [COLORS[order[k] % COLORS.length], '#ffffff'], g.size * 0.6);
         if (step > 0.25) popText(field, target.x, target.y - bw * 0.4, 'BÙM!', 'boom-text');
+        emote(field, target.x, target.y, pick(['😵', '🤯', '😭']), bw * 0.5);
         ctx.sfx.pop();
         // Sóng xung kích đẩy các quả bên cạnh
         items.forEach((o) => {
@@ -672,6 +697,7 @@
           const p = pos(o), dist = Math.hypot(p.x - c.x, p.y - c.y) || 1;
           if (dist > g.size * 2.2) return;
           const f = (1 - dist / (g.size * 2.2)) * 24;
+          if (Math.random() < 0.25) emote(field, p.x, p.y - bw * 0.6, pick(['😨', '😳', '😬']), bw * 0.4);
           gsap.fromTo(o.querySelector('.label'), { x: ((p.x - c.x) / dist) * f }, { x: 0, duration: 0.8, ease: 'elastic.out(1,0.4)' });
         });
         await wait((step - travel) * 1000);
@@ -679,6 +705,7 @@
       const win = items[winIdx];
       gsap.to(win, { left: W / 2, top: H / 2, duration: 1, ease: 'power2.inOut' });
       markWinner(win, 1.8);
+      setTimeout(() => emote(field, W / 2 + bw * 0.6, H / 2 - bw, '🥳', bw * 0.8), 700);
       await wait(1100);
     },
   };
@@ -789,6 +816,391 @@
       emote(win, '🏆');
       ctx.sfx.bang();
       await wait(900);
+    },
+  };
+
+  // ===================================================================
+  // XÚC XẮC: hai xúc xắc 10 mặt (0-9). Lăn hàng chục trước, hàng đơn vị sau.
+  // Ra số không có trong lớp (0, lớn hơn sĩ số) hoặc bạn đã được gọi thì BÙM và lăn lại.
+  THEMES.dice = {
+    name: 'Xúc xắc', icon: '🎲', cap: 1,
+    lead: 'Xúc xắc gọi trúng',
+    async run(ctx) {
+      const { field, W, H, T, ms, alive } = setup(ctx, 'dice', 12000);
+      const students = ctx.students && ctx.students.length ? ctx.students : ctx.pool;
+      const n = students.length;
+      let stt = students.findIndex((s) => s.id === ctx.winner.id) + 1;
+      if (stt < 1) stt = 1;
+      const ds = clamp(Math.min(W * 0.24, H * 0.42), 90, 300);
+      const cy = H * 0.4;
+      const mk = (x, cap) => {
+        const el = addItem(field, x, cy, ds, ds,
+          sprite('dice') + `<b class="dice-num" style="font-size:${ds * 0.55}px">?</b>`, cap, 'die');
+        labelVars(el, ds * 1.4, ds * 1.3);
+        return el;
+      };
+      const tens = mk(W / 2 - ds * 0.62, 'Hàng chục');
+      const units = mk(W / 2 + ds * 0.62, 'Hàng đơn vị');
+      const board = document.createElement('div');
+      board.className = 'dice-board';
+      board.style.top = (cy + ds * 0.95) + 'px';
+      board.style.fontSize = clamp(ds * 0.26, 22, 64) + 'px';
+      board.innerHTML = `Lớp có <b>${n}</b> bạn · gieo từ <b>01</b> đến <b>${String(n).padStart(2, '0')}</b>`;
+      field.append(board);
+      [tens, units].forEach((d, i) => gsap.to(d.querySelector('.spr'), { y: -ds * 0.05, rotation: i ? 3 : -3, duration: 1.2, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+      if (ctx.preview) return;
+
+      // Các số "trượt" trước khi trúng: 0, lớn hơn sĩ số, hoặc bạn đã được gọi
+      const calledStt = students.map((s, i) => (ctx.called && ctx.called.has(s.id) && s.id !== ctx.winner.id ? i + 1 : 0)).filter(Boolean);
+      const badPool = [0];
+      for (let v = n + 1; v <= 99; v++) badPool.push(v);
+      const fails = [];
+      const nFail = Math.random() < 0.25 ? 0 : Math.random() < 0.55 ? 1 : 2;
+      for (let i = 0; i < nFail; i++) {
+        const useCalled = calledStt.length && Math.random() < 0.45;
+        const v = useCalled ? pick(calledStt) : pick(badPool);
+        if (v !== stt && !fails.includes(v)) fails.push(v);
+      }
+      const rolls = [...fails, stt];
+      const weights = rolls.map((_, i) => (i === rolls.length - 1 ? 1.4 : 0.8));
+      const wsum = weights.reduce((a, b) => a + b, 0);
+
+      const face = (d, v) => { d.querySelector('.dice-num').textContent = v; };
+      // Lăn một xúc xắc trong khoảng dur (giây đã co giãn), số đổi nhanh rồi chậm dần
+      async function roll(d, digit, dur) {
+        const spr = d.querySelector('.spr');
+        gsap.killTweensOf(spr);
+        d.classList.add('rolling');
+        const end = performance.now() + dur * 1000;
+        const tl = gsap.timeline({ repeat: -1 });
+        tl.to(spr, { y: -ds * 0.35, rotation: '+=120', scale: 1.08, duration: 0.18, ease: 'power1.out' })
+          .to(spr, { y: 0, rotation: '+=120', scale: 0.95, duration: 0.18, ease: 'power1.in' });
+        let delay = 45;
+        while (performance.now() < end && alive()) {
+          face(d, Math.floor(Math.random() * 10));
+          ctx.sfx.tick(700 + Math.random() * 300);
+          await wait(Math.min(delay, end - performance.now()));
+          delay *= 1.13;
+        }
+        tl.kill();
+        face(d, digit);
+        d.classList.remove('rolling');
+        gsap.timeline()
+          .to(spr, { rotation: 0, y: -ds * 0.12, scale: 1.15, duration: T(0.2), ease: 'power2.out' })
+          .to(spr, { y: 0, scale: 1, duration: T(0.35), ease: 'bounce.out' });
+        ctx.sfx.pop();
+        burst(field, parseFloat(d.style.left), cy + ds * 0.45, 'dust', 8, ['#fff4', '#fff8'], ds * 0.4, true);
+        await wait(ms(0.4));
+      }
+
+      const label = (v) => String(v).padStart(2, '0');
+      for (let r = 0; r < rolls.length && alive(); r++) {
+        const v = rolls[r];
+        const share = (ctx.duration || 12000) / 1000 * weights[r] / wsum;
+        face(tens, '?'); face(units, '?');
+        board.className = 'dice-board';
+        board.innerHTML = r === 0 ? 'Gieo hàng chục…' : `Gieo lại lần ${r + 1}…`;
+        await roll(tens, Math.floor(v / 10), share * 0.36);
+        if (!alive()) return;
+        board.innerHTML = `Số <b>${Math.floor(v / 10)}_</b> · gieo hàng đơn vị…`;
+        await wait(share * 1000 * 0.06);
+        await roll(units, v % 10, share * 0.42);
+        if (!alive()) return;
+        const isWin = r === rolls.length - 1;
+        if (!isWin) {
+          const why = v === 0 ? 'Không có số 00!' : v > n ? `Lớp chỉ có ${n} bạn!` : `Bạn số ${label(v)} đã được gọi rồi!`;
+          board.className = 'dice-board bad';
+          board.innerHTML = `Số <b>${label(v)}</b> · ${why}`;
+          ctx.sfx.bang();
+          popText(field, W / 2, cy - ds * 0.2, 'BÙM!', 'boom-text', 0.8);
+          burst(field, W / 2, cy, 'shard', 22, ['#ff5a5a', '#ffd23f', '#ff9f1c', '#fff'], ds * 1.2, false);
+          emote(field, W / 2 - ds * 0.62, cy - ds * 0.55, pick(['😵', '🤯', '😱']), ds * 0.35);
+          emote(field, W / 2 + ds * 0.62, cy - ds * 0.55, pick(['😭', '😬', '🙈']), ds * 0.35);
+          gsap.fromTo(field, { x: -12 }, { x: 0, duration: 0.5, ease: 'elastic.out(1, 0.3)' });
+          [tens, units].forEach((d) => gsap.fromTo(d.querySelector('.spr'), { scale: 1.3 }, { scale: 1, duration: T(0.5), ease: 'back.out(3)' }));
+          await wait(share * 1000 * 0.16);
+        } else {
+          const s = students[stt - 1];
+          board.className = 'dice-board good';
+          board.innerHTML = `Số <b>${label(v)}</b> · ${esc(s ? s.name : ctx.winner.name)}`;
+          [tens, units].forEach((d) => { d.classList.add('win'); gsap.to(d.querySelector('.spr'), { scale: 1.2, duration: 0.4, ease: 'back.out(3)' }); });
+          emote(field, W / 2, cy - ds * 0.6, '🤞', ds * 0.4);
+          setTimeout(() => emote(field, W / 2, cy - ds * 0.6, '🎉', ds * 0.5), 450);
+          gsap.fromTo(board, { scale: 0.6 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' });
+          ctx.sfx.bang();
+          await wait(900);
+        }
+      }
+    },
+  };
+
+  // ===================================================================
+  // CÂU CÁ: dùng nền sông của Đua vịt. Người câu đứng trên bờ, cá bơi lượn.
+  // Mỗi lượt chọn ngẫu nhiên 1 trong 3 kết: cá khác lao vào giành mồi,
+  // mồi nhả con này đuổi con kia, hoặc câu dính một con nhưng nó vùng vẫy chạy thoát.
+  THEMES.fish = {
+    name: 'Câu cá', icon: '🎣', cap: 8,
+    lead: 'Câu được bạn',
+    async run(ctx) {
+      const { field, W, H, T, ms, alive } = setup(ctx, 'fish', 12000, 'duck');
+      const n = ctx.pool.length;
+      const winIdx = ctx.pool.indexOf(ctx.winner);
+      const surf = H * 0.24;                       // mép nước phía trên
+      const fs = clamp(Math.min(W, H) * 0.16, 50, 150);
+      const fh = fs * 0.6;
+      const area = { x0: W * 0.12, x1: W * 0.94, y0: surf + fh * 1.1, y1: H * 0.78 - fh * 0.3 };
+      field.style.setProperty('--label-size', Math.round(clamp(fs * 0.2, 13, 26)) + 'px');
+
+      // Người câu và cần câu
+      const fhH = clamp(H * 0.3, 110, 300);
+      const fisher = addActor(field, 'fisher', fhH * 0.8, fhH, W * 0.1, Math.max(fhH * 0.52, surf - fhH * 0.42), 'fisher');
+      const fSpr = fisher.querySelector('.bob');
+      fSpr.style.transformOrigin = '40% 90%';
+      const tip = document.createElement('i');
+      tip.className = 'rod-tip';
+      fisher.querySelector('.spr').append(tip);
+
+      // Dây câu (SVG), phao và mồi
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('class', 'fish-line');
+      svg.setAttribute('width', W); svg.setAttribute('height', H);
+      const line = document.createElementNS(svgNS, 'path');
+      svg.append(line);
+      field.append(svg);
+      const bobber = document.createElement('div');
+      bobber.className = 'bobber';
+      bobber.style.width = bobber.style.height = fs * 0.22 + 'px';
+      field.append(bobber);
+      const bait = addActor(field, 'bait', fs * 0.32, fs * 0.48, W * 0.5, surf, 'bait');
+      const B = { x: W * 0.5, y: surf, hooked: null };
+
+      // Đàn cá
+      const fishes = ctx.pool.map((s, i) => {
+        const x = rand(area.x0, area.x1), y = area.y0 + (area.y1 - area.y0) * ((i + 0.5) / n) + rand(-10, 10);
+        const el = addItem(field, x, y, fs, fh, `<span class="flip">${sprite('fish', i)}</span>`, s.name, 'fishy');
+        labelVars(el, fs, fs * 1.6);
+        el.style.zIndex = 10 + i;
+        const flip = el.querySelector('.flip');
+        const f = { el, flip, i, dir: 1, busy: false, s };
+        setDir(f, Math.random() < 0.5 ? 1 : -1);
+        gsap.to(el.querySelector('.spr'), { rotation: rand(-4, 4), y: -fh * 0.08, duration: rand(0.4, 0.7), repeat: -1, yoyo: true, ease: 'sine.inOut' });
+        return f;
+      });
+      function setDir(f, d) { f.dir = d; gsap.set(f.flip, { scaleX: d }); }
+      const fpos = (f) => pos(f.el);
+      const mouth = (f) => { const p = fpos(f); return { x: p.x + f.dir * fs * 0.45, y: p.y - fh * 0.05 }; };
+
+      // Vẽ dây theo đầu cần mỗi khung hình
+      const fieldRect = () => field.getBoundingClientRect();
+      function drawLine() {
+        const fr = fieldRect(), tr = tip.getBoundingClientRect();
+        const tx = tr.left - fr.left, ty = tr.top - fr.top;
+        if (B.hooked) { const m = mouth(B.hooked); B.x = m.x; B.y = m.y; }
+        bait.style.left = B.x + 'px';
+        bait.style.top = B.y + 'px';
+        const inWater = B.y > surf + 4;
+        const bx = B.x, by = inWater ? surf + 2 + Math.sin(performance.now() / 300) * 2 : B.y;
+        bobber.style.left = bx + 'px';
+        bobber.style.top = by + 'px';
+        bobber.style.opacity = inWater ? 1 : 0;
+        const sag = B.hooked ? 0 : 40;
+        line.setAttribute('d', `M${tx},${ty} Q${(tx + bx) / 2},${Math.max(ty, by) + sag} ${bx},${by} L${B.x},${B.y - fs * 0.2}`);
+      }
+      gsap.ticker.add(drawLine);
+      const cleanup = () => gsap.ticker.remove(drawLine);
+
+      // Cá bơi lượn tự do
+      function swim(f) {
+        if (f.busy || !alive()) return;
+        const p = fpos(f);
+        const tx = clamp(p.x + rand(-W * 0.3, W * 0.3), area.x0, area.x1);
+        const ty = clamp(p.y + rand(-fh * 1.5, fh * 1.5), area.y0, area.y1);
+        setDir(f, tx >= p.x ? 1 : -1);
+        gsap.to(f.el, { left: tx, top: ty, duration: rand(1.6, 3.2), ease: 'sine.inOut', onComplete: () => swim(f) });
+      }
+      // Trồi lên nửa đầu khỏi mặt nước
+      function surface(f) {
+        if (f.busy) return;
+        f.busy = true;
+        gsap.killTweensOf(f.el);
+        const p = fpos(f);
+        gsap.timeline({ onComplete: () => { f.busy = false; swim(f); } })
+          .to(f.el, { top: surf + fh * 0.55, duration: 0.6, ease: 'power2.out' })
+          .add(() => {
+            burst(field, p.x, surf + fh * 0.2, 'drop', 5, ['#e8f8ff', '#9fdcff', '#fff'], fs * 0.4, true);
+            emote(field, p.x, surf - fh * 0.1, pick(['😋', '👀', '🤔', '😗', '🫧']), fs * 0.4);
+          })
+          .to(f.el.querySelector('.spr'), { rotation: -f.dir * 20, duration: 0.25, yoyo: true, repeat: 1 })
+          .to(f.el, { top: p.y, duration: 0.7, ease: 'power2.in' });
+      }
+      const splashAt = (x, y, k) => {
+        const sp = document.createElement('div');
+        sp.className = 'splash-spr';
+        sp.style.left = x + 'px'; sp.style.top = y + 'px';
+        sp.style.width = fs * 1.4 * (k || 1) + 'px'; sp.style.height = fs * 0.85 * (k || 1) + 'px';
+        sp.innerHTML = sprite('splash');
+        field.append(sp);
+        gsap.timeline({ onComplete: () => sp.remove() })
+          .fromTo(sp, { scale: 0.2, opacity: 1 }, { scale: 1, duration: 0.25, ease: 'back.out(2)' })
+          .to(sp, { opacity: 0, duration: 0.4 }, '+=0.15');
+        burst(field, x, y, 'drop', 10, ['#e8f8ff', '#9fdcff', '#fff'], fs * 0.8, true);
+        ctx.sfx.pop();
+      };
+      const jiggle = (amt) => gsap.fromTo(fSpr, { rotation: 0 }, { rotation: amt, duration: 0.08, yoyo: true, repeat: 5, ease: 'sine.inOut' });
+
+      if (ctx.preview) { drawLine(); cleanup(); return; }
+      fishes.forEach((f) => swim(f));
+
+      // 1) Quăng câu
+      B.x = W * 0.12; B.y = surf - fhH * 0.6;
+      await gsap.timeline()
+        .to(fSpr, { rotation: -25, duration: T(0.35), ease: 'power2.in' })
+        .to(fSpr, { rotation: 8, duration: T(0.25), ease: 'power3.out' })
+        .to(B, { x: W * 0.52, duration: T(0.8), ease: 'power1.out' }, '<')
+        .to(B, { keyframes: [{ y: surf - fhH * 0.9, duration: T(0.35), ease: 'power1.out' }, { y: surf, duration: T(0.45), ease: 'power1.in' }] }, '<')
+        .to(fSpr, { rotation: 0, duration: T(0.3) });
+      ctx.sfx.whoosh();
+      splashAt(B.x, surf);
+      await gsap.to(B, { y: (area.y0 + area.y1) / 2, duration: T(0.6), ease: 'power1.out' });
+      if (!alive()) return cleanup();
+
+      // 2) Cá rỉa mồi, phao nhấp nháy, cần rung
+      const tease = ms(4.2);
+      const tEnd = performance.now() + tease;
+      let lastSurf = 0;
+      while (performance.now() < tEnd && alive()) {
+        const roll = Math.random();
+        if (roll < 0.45) {
+          const f = pick(fishes);
+          if (!f.busy) {
+            f.busy = true;
+            gsap.killTweensOf(f.el);
+            const side = B.x > fpos(f).x ? -1 : 1;
+            setDir(f, -side);
+            await gsap.to(f.el, { left: B.x + side * fs * 0.6, top: B.y, duration: T(0.6), ease: 'power2.out' });
+            emote(field, fpos(f).x, fpos(f).y - fh * 0.6, pick(['😋', '🤤', '🤔', '👀']), fs * 0.38);
+            jiggle(rand(3, 6));
+            gsap.fromTo(bobber, { scale: 1 }, { scale: 0.6, duration: 0.12, yoyo: true, repeat: 3 });
+            ctx.sfx.tick(600);
+            await wait(ms(0.35));
+            setDir(f, side);
+            f.busy = false;
+            swim(f);
+          }
+        } else if (roll < 0.7 && performance.now() - lastSurf > 900) {
+          lastSurf = performance.now();
+          surface(pick(fishes));
+        } else {
+          gsap.to(B, { x: clamp(B.x + rand(-W * 0.08, W * 0.08), area.x0 + fs, area.x1 - fs), y: clamp(B.y + rand(-fh, fh), area.y0, area.y1), duration: T(0.6), ease: 'sine.inOut' });
+          jiggle(rand(2, 4));
+        }
+        await wait(ms(rand(0.35, 0.65)));
+      }
+      if (!alive()) return cleanup();
+
+      const win = fishes[winIdx];
+      const decoy = fishes.length > 1 ? pick(fishes.filter((f) => f !== win)) : null;
+      const grab = (f, dur) => {
+        f.busy = true;
+        gsap.killTweensOf(f.el);
+        const side = B.x > fpos(f).x ? -1 : 1;
+        setDir(f, -side);
+        return gsap.to(f.el, { left: B.x + side * fs * 0.45, top: B.y, duration: dur, ease: 'power2.in' });
+      };
+      const variant = decoy ? Math.floor(Math.random() * 3) : -1;
+
+      if (variant === 0) {
+        // Cá khác lao vào giành mồi
+        grab(decoy, T(1.4));
+        emote(field, fpos(decoy).x, fpos(decoy).y - fh * 0.6, '😋', fs * 0.4);
+        await wait(ms(0.9));
+        emote(field, fpos(win).x, fpos(win).y - fh * 0.6, '😠', fs * 0.4);
+        await grab(win, T(0.35));
+        gsap.killTweensOf(decoy.el);
+        popText(field, B.x, B.y - fh, 'GIÀNH!', 'boom-text');
+        const p = fpos(decoy);
+        gsap.to(decoy.el, { left: p.x + (p.x < B.x ? -1 : 1) * fs * 1.4, top: p.y + fh, duration: T(0.5), ease: 'power2.out', onComplete: () => { decoy.busy = false; swim(decoy); } });
+        emote(field, p.x, p.y - fh * 0.6, '💢', fs * 0.45);
+      } else if (variant === 1) {
+        // Mồi nhắm con này rồi nhả ra đuổi con khác
+        decoy.busy = true;
+        gsap.killTweensOf(decoy.el);
+        const dp = fpos(decoy);
+        await gsap.to(B, { x: dp.x, y: dp.y, duration: T(0.9), ease: 'power1.inOut' });
+        emote(field, dp.x, dp.y - fh * 0.6, '😱', fs * 0.42);
+        setDir(decoy, dp.x < W / 2 ? -1 : 1);
+        gsap.to(decoy.el, { left: clamp(dp.x + decoy.dir * W * 0.25, area.x0, area.x1), duration: T(0.6), ease: 'power2.out', onComplete: () => { decoy.busy = false; swim(decoy); } });
+        jiggle(-6);
+        popText(field, B.x, B.y - fh, 'Hụt!', 'puff-text');
+        await wait(ms(0.3));
+        win.busy = true;
+        gsap.killTweensOf(win.el);
+        emote(field, fpos(win).x, fpos(win).y - fh * 0.6, '🙀', fs * 0.42);
+        const wp = fpos(win);
+        setDir(win, wp.x > B.x ? 1 : -1);
+        gsap.to(win.el, { left: clamp(wp.x + win.dir * W * 0.12, area.x0, area.x1), top: clamp(wp.y + rand(-fh, fh), area.y0, area.y1), duration: T(0.9), ease: 'power1.out' });
+        const sx = B.x, sy = B.y, chase = { t: 0 };
+        await gsap.to(chase, { t: 1, duration: T(1), ease: 'power2.in', onUpdate: () => {
+          const m = mouth(win);
+          B.x = sx + (m.x - sx) * chase.t;
+          B.y = sy + (m.y - sy) * chase.t;
+        } });
+        gsap.killTweensOf(win.el);
+      } else if (variant === 2) {
+        // Câu dính một con, nó vùng vẫy rồi giật mồi chạy thoát
+        await grab(decoy, T(0.7));
+        B.hooked = decoy;
+        emote(field, fpos(decoy).x, fpos(decoy).y - fh * 0.6, '😱', fs * 0.42);
+        popText(field, fpos(decoy).x, fpos(decoy).y - fh, 'Dính!', 'puff-text');
+        const ds = decoy.el.querySelector('.spr');
+        gsap.to(ds, { rotation: 25, duration: 0.07, yoyo: true, repeat: 15 });
+        gsap.to(fSpr, { rotation: 12, duration: 0.1, yoyo: true, repeat: 9 });
+        await gsap.to(decoy.el, { top: surf + fh * 0.6, duration: T(1.1), ease: 'power1.inOut' });
+        splashAt(fpos(decoy).x, surf, 0.8);
+        emote(field, fpos(decoy).x, surf - fh * 0.4, '💢', fs * 0.5);
+        await wait(ms(0.4));
+        B.hooked = null;
+        popText(field, fpos(decoy).x, surf - fh * 0.2, 'SỔNG!', 'boom-text');
+        emote(field, pos(fisher).x, pos(fisher).y - fhH * 0.55, '😫', fs * 0.5);
+        gsap.killTweensOf(ds);
+        gsap.set(ds, { rotation: 0 });
+        const away = decoy.dir > 0 ? area.x1 : area.x0;
+        gsap.to(decoy.el, { left: away, top: area.y1, duration: T(0.7), ease: 'power3.out', onComplete: () => { decoy.busy = false; swim(decoy); } });
+        // quăng mồi mới
+        B.x = W * 0.12; B.y = surf - fhH * 0.6;
+        gsap.fromTo(fSpr, { rotation: -20 }, { rotation: 0, duration: T(0.4) });
+        await gsap.to(B, { x: W * 0.5, y: surf, duration: T(0.6), ease: 'power1.in' });
+        splashAt(B.x, surf, 0.7);
+        await gsap.to(B, { y: (area.y0 + area.y1) / 2, duration: T(0.4) });
+        emote(field, fpos(win).x, fpos(win).y - fh * 0.6, '😋', fs * 0.4);
+        await grab(win, T(0.8));
+      } else {
+        await grab(win, T(0.8));
+      }
+      if (!alive()) return cleanup();
+
+      // 3) Trúng: cá vùng vẫy, kéo lên khỏi nước
+      B.hooked = win;
+      fishes.forEach((f) => { if (f !== win) { f.busy = true; gsap.killTweensOf(f.el); f.el.classList.add('out'); } });
+      ctx.sfx.bang();
+      emote(field, fpos(win).x, fpos(win).y - fh * 0.6, '😱', fs * 0.5);
+      const wsp = win.el.querySelector('.spr');
+      gsap.killTweensOf(wsp);
+      gsap.to(wsp, { rotation: 22, duration: 0.07, yoyo: true, repeat: 13 });
+      gsap.to(fSpr, { rotation: 14, duration: 0.1, yoyo: true, repeat: 9 });
+      await gsap.to(win.el, { top: surf + fh * 0.4, left: fpos(win).x + (W * 0.45 - fpos(win).x) * 0.4, duration: T(1), ease: 'power1.inOut' });
+      splashAt(fpos(win).x, surf, 1.3);
+      gsap.killTweensOf(wsp);
+      win.el.style.zIndex = 3000;
+      await gsap.to(win.el, { left: W / 2, top: H * 0.45, duration: 0.6, ease: 'back.out(1.6)' });
+      B.hooked = null;
+      gsap.set(wsp, { rotation: 0 });
+      markWinner(win.el, 1.7);
+      emote(field, W / 2, H * 0.45 - fh * 1.2, '🤩', fs * 0.6);
+      emote(field, pos(fisher).x, pos(fisher).y - fhH * 0.55, '😆', fs * 0.5);
+      await wait(1000);
+      cleanup();
     },
   };
 
