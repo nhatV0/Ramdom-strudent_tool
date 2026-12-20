@@ -160,6 +160,39 @@
     }
   }
 
+  // ---------------- File mẫu ----------------
+  const SAMPLE_ROWS = [
+    ['STT', 'Họ và tên', 'Ghi chú'],
+    ...['Nguyễn Văn An', 'Trần Thị Bình', 'Lê Hoàng Cường', 'Phạm Minh Dũng', 'Võ Thị Hà',
+      'Đặng Quốc Huy', 'Bùi Thu Lan', 'Hồ Gia Bảo', 'Ngô Mai Anh', 'Dương Khánh Linh'].map((n, i) => [i + 1, n, '']),
+  ];
+  function downloadBlob(blob, name) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function downloadSample(type) {
+    if (type === 'csv') {
+      const csv = SAMPLE_ROWS.map((r) => r.map((c) => /[",\n]/.test(String(c)) ? '"' + String(c).replace(/"/g, '""') + '"' : c).join(',')).join('\r\n');
+      downloadBlob(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }), 'danh-sach-lop-mau.csv');
+    } else {
+      const ws = window.XLSX.utils.aoa_to_sheet(SAMPLE_ROWS);
+      ws['!cols'] = [{ wch: 6 }, { wch: 28 }, { wch: 20 }];
+      const wb = window.XLSX.utils.book_new();
+      window.XLSX.utils.book_append_sheet(wb, ws, 'Danh sach');
+      const data = window.XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+      downloadBlob(new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'danh-sach-lop-mau.xlsx');
+    }
+    toast('Đã tải file mẫu. Điền tên vào cột "Họ và tên" rồi bấm Nhập file Excel.');
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sample]');
+    if (b) downloadSample(b.dataset.sample);
+  });
+
   // ---------------- Gọi tên ----------------
   function available() {
     const called = new Set(state.called);
