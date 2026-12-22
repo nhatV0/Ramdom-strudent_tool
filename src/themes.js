@@ -1,4 +1,4 @@
-/* Tám chủ đề màn chơi, chuyển động bằng GSAP (nhúng sẵn trong src/vendor).
+/* Tám chủ đề đầu tiên (bốn chủ đề sau ở themes-new.js), chuyển động bằng GSAP (nhúng sẵn trong src/vendor).
  * Mỗi chủ đề có: name, icon, lead (câu dẫn ở màn công bố), cap (số em tối đa hiện cùng lúc),
  * và run(ctx) trả về Promise khi màn chơi xong.
  * ctx = { stage, pool: [{id,name}], winner: {id,name}, duration (ms), sfx, preview }
@@ -1207,5 +1207,10 @@
   };
 
   window.THEMES = THEMES;
+  // Bộ đồ nghề cho các chủ đề viết ở file khác (themes-new.js)
+  window.ThemeKit = {
+    setup, grid, labelVars, addItem, addActor, pos, burst, popText, emote, pick, markWinner,
+    wait, rand, clamp, shuffle, esc,
+  };
   window.ThemeUtils = { shuffle, wait, esc };
 })();

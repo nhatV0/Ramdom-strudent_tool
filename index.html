@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gọi tên học sinh</title>
-<meta name="claude:search" content="Trang gọi tên học sinh ngẫu nhiên kiểu trò chơi cho giáo viên chiếu lên lớp. Chọn một trong sáu màn chơi như nến ma, vũ trụ, thợ săn, gắp thú, bóng bay, đua vịt rồi bấm gọi tên để công bố một học sinh với chữ thật to. Giống vòng quay may mắn hay random name picker.">
+<meta name="claude:search" content="Trang gọi tên học sinh ngẫu nhiên kiểu trò chơi cho giáo viên chiếu lên lớp. Chọn một trong mười hai màn chơi như vòng quay, đào vàng, đua bi, quà Noel, nến ma, gắp thú, đua vịt, câu cá rồi bấm gọi tên để công bố một học sinh với chữ thật to. Giống vòng quay may mắn hay random name picker.">
 <style>
 :root {
   --bg: #13122b;
@@ -375,6 +375,80 @@ kbd { background: rgba(255,255,255,.15); border-radius: 6px; padding: 1px 7px; f
 .t-fish .pop-text { font-size: clamp(30px, 4.4vw, 64px); }
 .die.cube .spr > b.dice-num { inset: auto; left: 5%; top: 33%; width: 44%; height: 58%; transform: skewY(19deg); color: #3a2a1a; }
 .die.cube.win .dice-num { color: #e0453a; }
+
+/* Nút đổi trò mỗi lượt */
+.mix-btn { touch-action: manipulation; min-height: 40px; }
+.mix-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+/* Vòng quay */
+.t-wheel .bg { background: #5b2a9d; }
+.wheel { position: absolute; transform: translate(-50%, -50%); filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); }
+.wheel svg { width: 100%; height: 100%; display: block; }
+.slice path, .slice circle { stroke: #3a2418; stroke-width: .9; }
+.slice text { font-weight: 800; fill: #2a1a2e; font-family: var(--font); }
+.wheel.done .slice { opacity: .35; }
+.wheel.done .slice.hit { opacity: 1; }
+.bulb { fill: #b98a2a; }
+.wheel[data-on="0"] .b0, .wheel[data-on="1"] .b1 { fill: #fffbd0; }
+.wheel-ptr { position: absolute; z-index: 20; transform-origin: 85% 50%; filter: drop-shadow(0 4px 4px rgba(0,0,0,.4)); }
+.wheel-ptr svg { width: 100%; height: 100%; display: block; }
+.wheel-board {
+  position: absolute; translate: 0 -50%; padding: 16px 14px; text-align: center; overflow: hidden;
+  border-radius: 20px; background: #fffaf0; color: #2a1a2e; border: 6px solid #3a2418; border-top: 18px solid var(--c, #ffd23f);
+}
+.wheel-board small { display: block; font-size: 18px; font-weight: 700; color: #75627c; }
+.wheel-board b { display: flex; align-items: center; justify-content: center; line-height: 1.1; min-height: 3.3em; font-weight: 900; }
+.wheel-board.low { padding: 6px 12px 8px; border-width: 4px; border-top-width: 10px; }
+.wheel-board.low small { display: none; }
+.wheel-board.low b { min-height: 0; white-space: nowrap; }
+.wheel-board.good { background: var(--accent); }
+.wheel-board.good small { color: var(--accent-ink); }
+
+/* Đào vàng */
+.t-gold .bg { background: linear-gradient(#8fd8ff 0 22%, #835030 22%); }
+.t-gold .bg img { object-fit: fill; }
+.t-gold .miner { z-index: 40; }
+.winch { position: absolute; z-index: 41; transform: translate(-50%, -50%); border-radius: 50%; border: 4px solid #3a2418; background: repeating-conic-gradient(#d9a066 0 45deg, #a8713f 0 90deg); }
+.winch.on { animation: winch .5s linear infinite; }
+@keyframes winch { to { transform: translate(-50%, -50%) rotate(-360deg); } }
+.rope { position: absolute; inset: 0; z-index: 38; pointer-events: none; }
+.rope line { stroke: #2a1a10; stroke-width: 5; stroke-linecap: round; }
+.t-gold .hook { z-index: 46; }
+.t-gold .hook .spr { transform-origin: 50% 50%; }
+.ore { z-index: 10; }
+.ore .label { position: absolute; top: 94%; left: 50%; translate: -50% 0; width: max-content; }
+.dirt { width: 11px; height: 11px; border-radius: 4px; }
+
+/* Đua bi */
+.t-race .bg { background: #24407c; }
+.track, .track svg { position: absolute; inset: 0; }
+.race-finish { position: absolute; transform: translateX(-50%); z-index: 5; background: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 12px 12px; }
+.race-finish span { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); padding: 1px 8px; border-radius: 8px; background: #e0453a; color: #fff; font-weight: 900; font-size: 16px; }
+.marble { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 10; }
+.marble .ball { position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2); }
+.marble .ball > img, .marble .ball > svg { width: 100%; height: 100%; display: block; }
+.marble .ball i { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-size: calc(var(--r) * 1.15); line-height: 1; }
+.marble .label { position: absolute; bottom: calc(var(--r) + 1px); left: 0; transform: translateX(-50%); display: block; width: max-content; max-width: none; padding: 0 7px; margin: 0; white-space: nowrap; }
+.marble.high .label { bottom: calc(var(--r) + var(--label-size) * 1.15 + 3px); }
+.marble.win .label { bottom: calc(var(--r) + 1px); }
+.marble.out { opacity: .25; }
+.marble.win { z-index: 3000; }
+.marble.win .label { background: var(--accent); color: var(--accent-ink); text-shadow: none; }
+.race-board { position: absolute; right: 10px; top: 10px; z-index: 20; padding: 12px 14px; border-radius: 16px; background: rgba(8, 18, 50, .82); border: 3px solid #ffd23f; }
+.race-board h3 { margin: 0 0 6px; font-size: 22px; color: var(--accent); }
+.race-board ol { margin: 0; padding: 0; list-style: none; font-size: 19px; font-weight: 700; line-height: 1.25; }
+.race-board li { padding: 5px 0; border-top: 1px solid rgba(255,255,255,.15); }
+.race-board li:first-child { font-size: 23px; color: #ffe680; }
+.count-text { font-size: clamp(60px, 12vw, 170px); color: #ffd23f; }
+
+/* Quà Noel */
+.t-xmas .bg { background: linear-gradient(#16264f 0 48%, #e6f0fb 48%); }
+.snow { position: absolute; top: 0; border-radius: 50%; background: #fff; z-index: 1900; pointer-events: none; }
+.gift .box { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
+.gift .box > img, .gift .box > svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+.rays { position: absolute; z-index: 2400; margin: 0; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(rgba(255, 226, 110, .75) 0 12deg, transparent 12deg 24deg);
+  -webkit-mask: radial-gradient(circle, #000 10%, transparent 68%); mask: radial-gradient(circle, #000 10%, transparent 68%); }
 </style>
 </head>
 <body data-theme="candle">
@@ -406,6 +480,7 @@ kbd { background: rgba(255,255,255,.15); border-radius: 6px; padding: 1px 7px; f
     <p class="hint">hoặc bấm phím cách</p>
     <h2 class="side-title">Chủ đề</h2>
     <nav id="themeTabs" class="theme-grid" aria-label="Chọn chủ đề"></nav>
+    <button id="mixBtn" class="btn small mix-btn" aria-pressed="false" title="Mỗi lượt gọi tự đổi sang một trò khác">🔀 Đổi trò mỗi lượt</button>
     <h2 class="side-title">Đã gọi <span id="calledCount">0</span></h2>
     <ol id="history" class="history"></ol>
     <button id="newRoundBtn" class="btn small">↺ Vòng mới</button>
@@ -461,7 +536,7 @@ kbd { background: rgba(255,255,255,.15); border-radius: 6px; padding: 1px 7px; f
     <h3>Phím tắt</h3>
     <ul class="muted keys">
       <li><kbd>Cách</kbd> gọi tên, gọi tiếp</li>
-      <li><kbd>1</kbd>…<kbd>8</kbd> đổi chủ đề</li>
+      <li><kbd>1</kbd>…<kbd>9</kbd>, <kbd>0</kbd>, <kbd>-</kbd>, <kbd>=</kbd> đổi chủ đề</li>
       <li><kbd>F</kbd> toàn màn hình</li>
       <li><kbd>Esc</kbd> đóng bảng</li>
     </ul>
@@ -608,8 +683,15 @@ window.BUILTIN_ASSETS = {
   let custom = {};
   try { custom = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { custom = {}; }
 
+  const drawn = {};                 // nền vẽ bằng SVG (data URL), dùng khi chưa có ảnh thật
   function assetUrl(key) {
-    return custom[key] || (window.BUILTIN_ASSETS || {})[key] || null;
+    return custom[key] || (window.BUILTIN_ASSETS || {})[key] || drawn[key] || null;
+  }
+  /** Thêm hình cho chủ đề mới: thông tin, SVG nhân vật, SVG nền. */
+  function register(info, svg, bg) {
+    Object.assign(ASSET_INFO, info);
+    Object.assign(SVG, svg);
+    for (const k of Object.keys(bg)) drawn[k] = bg[k]();
   }
 
   /** Trả về HTML của một hình. index dùng để đổi màu (bóng, hành tinh, thú bông). */
@@ -660,12 +742,139 @@ window.BUILTIN_ASSETS = {
     });
   }
 
-  window.Sprites = { ASSET_INFO, COLORS, sprite, hasAsset, assetUrl, setCustom, fileToDataUrl, hasCustom: (k) => !!custom[k] };
+  window.Sprites = { register, ASSET_INFO, COLORS, sprite, hasAsset, assetUrl, setCustom, fileToDataUrl, hasCustom: (k) => !!custom[k] };
+})();
+
+</script>
+<script>/* sprites-new.js */
+/* Hình vẽ SVG cho 4 chủ đề: Vòng quay, Đào vàng, Đua bi, Quà Noel.
+ * Cùng khóa với ảnh tải lên: có ảnh thật thì trang dùng ảnh thật, không thì dùng hình ở đây.
+ */
+(function () {
+  const O = '#3a2418';                                     // màu viền chung
+  const st = (w) => `stroke="${O}" stroke-width="${w || 4}" stroke-linejoin="round" stroke-linecap="round"`;
+  const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  // Số "ngẫu nhiên" cố định để nền luôn vẽ giống nhau
+  const rnd = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+  const bg = (inner) => 'data:image/svg+xml,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${inner}</svg>`);
+
+  const SVG = {
+    wheel: () => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#ffd23f" ${st()}/>${
+      ['#ff5c7a', '#38c6ff', '#5ee07a', '#c86bff', '#ff8a4c', '#fff3b0'].map((c, i) => {
+        const p = (a) => `${50 + 37 * Math.cos(a)},${50 + 37 * Math.sin(a)}`;
+        return `<path d="M50,50 L${p(i * Math.PI / 3)} A37,37 0 0 1 ${p((i + 1) * Math.PI / 3)} Z" fill="${c}" ${st(2)}/>`;
+      }).join('')}<circle cx="50" cy="50" r="10" fill="#fff" ${st(3)}/><path d="M50 2l9 16H41z" transform="rotate(180 50 11)" fill="#e0453a" ${st(3)}/></svg>`,
+
+    miner: () => `<svg viewBox="0 0 150 140">
+      <path d="M48 134V96h40v38H72v-18h-8v18z" fill="#3d6fb5" ${st()}/>
+      <path d="M44 137h24M68 137h24" ${st(8)}/>
+      <path d="M42 70q26-14 52 0v32H42z" fill="#e8553f" ${st()}/>
+      <path d="M54 70v32M82 70v32" stroke="#3d6fb5" stroke-width="8"/>
+      <path d="M90 76q18 4 26 20" fill="none" ${st(15)}/><path d="M90 76q18 4 26 20" fill="none" stroke="#e8553f" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="117" cy="97" r="8" fill="#f6c9a0" ${st(3)}/>
+      <circle cx="68" cy="46" r="26" fill="#f6c9a0" ${st()}/>
+      <path d="M43 50q2 34 26 34t26-34q-10 10-16 5-10-6-20 0-8 4-16-5z" fill="#f4f1ea" ${st()}/>
+      <path d="M61 62q8 7 16 0" fill="none" ${st(3)}/>
+      <circle cx="60" cy="45" r="3.6" fill="${O}"/><circle cx="79" cy="45" r="3.6" fill="${O}"/><circle cx="70" cy="52" r="5.5" fill="#f0a27c" ${st(2.5)}/>
+      <path d="M38 34q4-30 31-30t31 30z" fill="#ffc531" ${st()}/><path d="M34 34h70" ${st(8)}/><path d="M36 34h66" stroke="#ffc531" stroke-width="3"/>
+      <circle cx="70" cy="19" r="9" fill="#fffbe0" ${st(3)}/>
+      <path d="M48 16q4-6 10-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>`,
+    hook: () => `<svg viewBox="0 0 100 100"><path d="M50 34Q14 40 14 70q0 14 12 20M50 34q36 6 36 36 0 14-12 20" fill="none" ${st(17)}/>
+      <path d="M50 34Q14 40 14 70q0 14 12 20M50 34q36 6 36 36 0 14-12 20" fill="none" stroke="#c3ccd8" stroke-width="9" stroke-linecap="round"/>
+      <rect x="38" y="4" width="24" height="34" rx="7" fill="#8d99a8" ${st()}/><circle cx="50" cy="38" r="11" fill="#dfe6ee" ${st()}/></svg>`,
+    nugget: () => `<svg viewBox="0 0 120 100"><path d="M18 62 26 30 52 10 84 14 106 40 108 72 84 92 40 94z" fill="#ffc928" ${st(5)}/>
+      <path d="M26 30 52 10 84 14 74 36 44 42z" fill="#ffe680"/><path d="M106 40 108 72 84 92 78 62z" fill="#e79a12"/>
+      <path d="M44 42 74 36 78 62 50 72z" fill="#ffd84f"/><path d="M18 62 26 30 52 10 84 14 106 40 108 72 84 92 40 94z" fill="none" ${st(5)}/>
+      <path d="M34 30l12-9" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M92 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/></svg>`,
+    rock: () => `<svg viewBox="0 0 120 100"><path d="M10 74 22 38 50 16 86 20 110 52 104 86 60 94 20 90z" fill="#8f8b96" ${st(5)}/>
+      <path d="M24 38 50 18 84 22 66 44 38 50z" fill="#b7b3bf"/><path d="M107 52 102 84 62 91 80 58z" fill="#6d6976"/>
+      <path d="M44 64l12 8 4 12M84 40l-6 10" fill="none" ${st(3)}/></svg>`,
+    tnt: () => `<svg viewBox="0 0 120 110"><path d="M60 26q4-20 24-16" fill="none" ${st(5)}/><path d="M86 0l4 7 8-1-5 7 5 7-8-1-4 7-3-7-8 1 5-7-5-7 8 1z" fill="#ffb02e" ${st(2)}/>
+      <rect x="12" y="26" width="96" height="78" rx="12" fill="#e0453a" ${st(5)}/><path d="M44 28v74M76 28v74" stroke="#a82a22" stroke-width="5"/>
+      <rect x="12" y="48" width="96" height="34" fill="#fff4dc" ${st(4)}/><text x="60" y="75" text-anchor="middle" font-family="Arial" font-weight="900" font-size="29" fill="${O}">TNT</text></svg>`,
+
+    marble: (c) => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="${c}" ${st(5)}/><circle cx="50" cy="50" r="33" fill="#fff" opacity=".45"/><path d="M20 38q8-18 26-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/></svg>`,
+
+    gift: (c) => `<svg viewBox="0 0 110 110"><rect x="14" y="46" width="82" height="58" rx="6" fill="${c}" ${st(5)}/><path d="M80 49h13v52H80z" fill="#000" opacity=".14"/>
+      <rect x="46" y="46" width="18" height="58" fill="#fff6d8" ${st(3)}/><rect x="6" y="30" width="98" height="22" rx="6" fill="${c}" ${st(5)}/><rect x="45" y="30" width="20" height="22" fill="#fff6d8" ${st(3)}/>
+      <path d="M55 30Q20 34 24 14q8-14 31 16zM55 30q35 4 31-16-8-14-31 16z" fill="#fff6d8" ${st(4)}/><circle cx="55" cy="28" r="8" fill="#ffd23f" ${st(3)}/>
+      <path d="M22 60v14" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></svg>`,
+    gift_open: (c) => `<svg viewBox="0 0 110 110"><g transform="rotate(-24 20 34)"><rect x="-4" y="12" width="94" height="20" rx="6" fill="${c}" ${st(5)}/><rect x="34" y="12" width="20" height="20" fill="#fff6d8" ${st(3)}/></g>
+      <path d="M16 54h78l-8-10H24z" fill="${O}"/><rect x="14" y="52" width="82" height="52" rx="6" fill="${c}" ${st(5)}/><rect x="46" y="52" width="18" height="52" fill="#fff6d8" ${st(3)}/></svg>`,
+    sleigh: () => `<svg viewBox="0 0 320 150">
+      <path d="M150 96Q190 82 226 88" fill="none" ${st(3)}/>
+      <g><path d="M232 98l-8 34M246 100l4 32M272 98l-4 34M282 94l14 30" ${st(8)}/><ellipse cx="256" cy="88" rx="34" ry="18" fill="#b0713c" ${st()}/><path d="M224 82q-10-2-10-10" ${st(6)} fill="none"/>
+      <path d="M274 84l8-34 20 4-8 34z" fill="#b0713c" ${st()}/><path d="M278 32q-14-6-12-24M272 20l-12-4M294 32q10-8 6-24M299 20l12-5" fill="none" ${st(5)}/>
+      <path d="M276 34q22-8 34 10 8 14-8 16-22 2-28-10z" fill="#c98a50" ${st()}/><circle cx="312" cy="50" r="7" fill="#ff3b30" ${st(3)}/><circle cx="294" cy="42" r="3.5" fill="${O}"/><path d="M276 66l22 5" stroke="#e0453a" stroke-width="7"/></g>
+      <path d="M20 134h130q20 0 20-18" fill="none" ${st(8)}/><path d="M42 118v16M126 118v16" ${st(6)}/>
+      <path d="M14 58q-4-14 8-18 10 0 12 20 40 14 74 0 10-12 34-6-2 60-34 64H46Q18 116 14 58z" fill="#d8342c" ${st(5)}/><path d="M36 76q44 14 92-4" fill="none" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/>
+      <path d="M22 60Q10 22 40 18q30 0 26 46-22 6-44-4z" fill="#8a5a34" ${st()}/><path d="M34 22q8 5 16-1" fill="none" stroke="#ffd23f" stroke-width="5"/>
+      <path d="M70 66q0-24 24-24t24 22q-22 8-48 2z" fill="#e8403a" ${st()}/><path d="M112 52l22 10" ${st(13)}/><path d="M112 52l22 10" stroke="#e8403a" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="96" cy="32" r="15" fill="#f6c9a0" ${st()}/><path d="M82 34q0 24 16 24t14-24q-14 6-30 0z" fill="#fff" ${st(3)}/><circle cx="92" cy="29" r="2.4" fill="${O}"/><circle cx="103" cy="29" r="2.4" fill="${O}"/>
+      <path d="M80 24Q84 2 100 4q12 2 12 20z" fill="#e8403a" ${st()}/><path d="M80 24h33" ${st(10)}/><path d="M80 24h33" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="78" cy="10" r="6" fill="#fff" ${st(3)}/><path d="M100 4Q86 0 80 8" fill="none" ${st(3)}/></svg>`,
+  };
+
+  const BG = {
+    // Sân khấu gameshow: tia sáng tỏa ra, màn nhung hai bên
+    bg_wheel: () => bg(`<rect width="1600" height="900" fill="#5b2a9d"/>${range(18, (i) => {
+      const a = (i * 20) * Math.PI / 180, b = (i * 20 + 10) * Math.PI / 180;
+      return `<path d="M800 470L${800 + 1300 * Math.cos(a)} ${470 + 1300 * Math.sin(a)}L${800 + 1300 * Math.cos(b)} ${470 + 1300 * Math.sin(b)}z" fill="#7a3fc4"/>`;
+    })}<ellipse cx="800" cy="900" rx="1000" ry="120" fill="#3c1a70"/><ellipse cx="800" cy="905" rx="900" ry="85" fill="#8d55d8"/>
+      ${range(2, (s) => `<g transform="${s ? 'translate(1600 0) scale(-1 1)' : ''}">${range(4, (i) => `<path d="M${i * 34} 0h42q${-10 - i * 4} 460 ${-14 - i * 22} 900H${i * 12 - 10}z" fill="${i % 2 ? '#c2263f' : '#e2394f'}"/>`)}</g>`)}
+      ${range(12, (i) => `<path d="M${i * 134 - 4} 0h142q-6 78-71 78t-71-78z" fill="${i % 2 ? '#c2263f' : '#e2394f'}"/><circle cx="${i * 134 + 67}" cy="78" r="9" fill="#ffd23f"/>`)}`),
+    // Mỏ vàng cắt ngang: bầu trời, cỏ, các lớp đất
+    bg_gold: () => bg(`<rect width="1600" height="900" fill="#8fd8ff"/><circle cx="1360" cy="70" r="46" fill="#fff0a0"/>
+      ${[[180, 60], [560, 40], [1080, 66]].map(([x, y]) => `<g fill="#fff"><ellipse cx="${x}" cy="${y}" rx="70" ry="22"/><circle cx="${x - 20}" cy="${y - 14}" r="26"/><circle cx="${x + 22}" cy="${y - 10}" r="20"/></g>`).join('')}
+      <path d="M0 170Q220 60 420 150T840 130T1240 140T1600 110V240H0z" fill="#7cc46a"/>
+      <rect y="195" width="1600" height="705" fill="#9a6238"/><path d="M0 350q200-34 400 0t400 0 400 0 400 0V900H0z" fill="#835030"/><path d="M0 540q200 36 400 0t400 0 400 0 400 0V900H0z" fill="#6c4028"/><path d="M0 730q200-34 400 0t400 0 400 0 400 0V900H0z" fill="#553120"/>
+      <path d="M0 188h1600v24${range(40, (i) => `q-20 ${14 + rnd(i) * 22} -40 0`)}z" fill="#4fae3c"/><path d="M0 188h1600v8H0z" fill="#86dd62"/>
+      ${range(70, (i) => `<ellipse cx="${rnd(i) * 1600}" cy="${250 + rnd(i + 90) * 640}" rx="${5 + rnd(i + 200) * 13}" ry="${4 + rnd(i + 300) * 7}" fill="${i % 3 ? '#000' : '#ffd23f'}" opacity="${i % 3 ? .16 : .45}"/>`)}
+      <g fill="#e9dcc0" opacity=".5" transform="translate(140 790) rotate(-18)"><rect width="80" height="12" rx="6"/><circle cx="0" cy="0" r="10"/><circle cx="0" cy="13" r="10"/><circle cx="80" cy="0" r="10"/><circle cx="80" cy="13" r="10"/></g>`),
+    // Phòng đồ chơi
+    bg_race: () => bg(`<rect width="1600" height="900" fill="#24407c"/>${range(20, (i) => `<rect x="${i * 80}" width="40" height="900" fill="#2a4a8e"/>`)}
+      ${range(26, (i) => `<g transform="translate(${rnd(i) * 1600} ${rnd(i + 40) * 760}) rotate(${rnd(i + 80) * 70}) scale(${.6 + rnd(i + 120) * .9})" fill="#fff" opacity=".1"><path d="M0-22l6 15 16 1-12 11 4 16-14-9-14 9 4-16-12-11 16-1z"/></g>`)}
+      <rect y="820" width="1600" height="80" fill="#c98a50"/><rect y="820" width="1600" height="12" fill="#e5ac72"/>
+      ${[['#ff5c7a', 60, 'A'], ['#ffd23f', 150, 'B'], ['#5ee07a', 1440, 'C']].map(([c, x, t]) => `<g><rect x="${x}" y="750" width="80" height="80" rx="10" fill="${c}"/><text x="${x + 40}" y="810" text-anchor="middle" font-family="Arial" font-weight="900" font-size="54" fill="#fff">${t}</text></g>`).join('')}`),
+    // Đêm Giáng sinh: trăng, rừng thông phủ tuyết
+    bg_xmas: () => {
+      const tree = (x, y, s, c, snow) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-9" y="-20" width="18" height="30" fill="#5a3a24"/>${[0, 1, 2].map((k) => {
+        const w = 80 - k * 20, b = -16 - k * 46;
+        return `<path d="M${-w} ${b}Q0 ${b + 18} ${w} ${b}L0 ${b - 84}z" fill="${c}"/><path d="M${-w * .42} ${b - 48}Q0 ${b - 30} ${w * .42} ${b - 48}L0 ${b - 84}z" fill="${snow}"/>`;
+      }).join('')}</g>`;
+      return bg(`<rect width="1600" height="900" fill="#16264f"/><rect y="180" width="1600" height="400" fill="#1f3a70"/><ellipse cx="800" cy="180" rx="1100" ry="60" fill="#16264f"/>
+      <circle cx="1330" cy="130" r="108" fill="#fff6d0" opacity=".12"/><circle cx="1330" cy="130" r="72" fill="#fff6d0"/><circle cx="1310" cy="112" r="13" fill="#ecdfae"/><circle cx="1352" cy="150" r="18" fill="#ecdfae"/>
+      ${range(70, (i) => `<circle cx="${rnd(i) * 1600}" cy="${rnd(i + 70) * 340}" r="${1 + rnd(i + 9) * 2.4}" fill="#fff" opacity=".8"/>`)}
+      ${range(19, (i) => tree(i * 90 - 10, 440 + rnd(i) * 20, .8 + rnd(i + 5) * .5, '#1d4a5c', '#7fa9c4'))}
+      <path d="M0 420Q400 340 800 410T1600 390V900H0z" fill="#c9ddf4"/>
+      ${[[70, 520, 1.5], [200, 480, 1.1], [1530, 510, 1.5], [1400, 474, 1.05]].map(([x, y, s]) => tree(x, y, s, '#2b7a4e', '#fff')).join('')}
+      <path d="M0 500Q420 430 860 490T1600 470V900H0z" fill="#e6f0fb"/><path d="M0 690Q500 620 1000 690T1600 660V900H0z" fill="#fff" opacity=".7"/>`);
+    },
+  };
+
+  const INFO = {
+    wheel:     { label: 'Biểu tượng vòng quay', theme: 'Vòng quay' },
+    bg_wheel:  { label: 'Nền sân khấu', theme: 'Vòng quay', bg: true },
+    miner:     { label: 'Thợ mỏ', theme: 'Đào vàng' },
+    hook:      { label: 'Móc câu vàng', theme: 'Đào vàng' },
+    nugget:    { label: 'Cục vàng', theme: 'Đào vàng' },
+    rock:      { label: 'Cục đá', theme: 'Đào vàng' },
+    tnt:       { label: 'Thùng thuốc nổ', theme: 'Đào vàng' },
+    bg_gold:   { label: 'Nền mỏ vàng', theme: 'Đào vàng', bg: true },
+    marble:    { label: 'Viên bi', theme: 'Đua bi', tint: true },
+    bg_race:   { label: 'Nền phòng đồ chơi', theme: 'Đua bi', bg: true },
+    gift:      { label: 'Hộp quà đóng', theme: 'Quà Noel', tint: true },
+    gift_open: { label: 'Hộp quà mở', theme: 'Quà Noel', tint: true },
+    sleigh:    { label: 'Xe tuần lộc', theme: 'Quà Noel' },
+    bg_xmas:   { label: 'Nền đêm tuyết', theme: 'Quà Noel', bg: true },
+  };
+
+  window.Sprites.register(INFO, SVG, BG);
 })();
 
 </script>
 <script>/* themes.js */
-/* Tám chủ đề màn chơi, chuyển động bằng GSAP (nhúng sẵn trong src/vendor).
+/* Tám chủ đề đầu tiên (bốn chủ đề sau ở themes-new.js), chuyển động bằng GSAP (nhúng sẵn trong src/vendor).
  * Mỗi chủ đề có: name, icon, lead (câu dẫn ở màn công bố), cap (số em tối đa hiện cùng lúc),
  * và run(ctx) trả về Promise khi màn chơi xong.
  * ctx = { stage, pool: [{id,name}], winner: {id,name}, duration (ms), sfx, preview }
@@ -1874,7 +2083,623 @@ window.BUILTIN_ASSETS = {
   };
 
   window.THEMES = THEMES;
+  // Bộ đồ nghề cho các chủ đề viết ở file khác (themes-new.js)
+  window.ThemeKit = {
+    setup, grid, labelVars, addItem, addActor, pos, burst, popText, emote, pick, markWinner,
+    wait, rand, clamp, shuffle, esc,
+  };
   window.ThemeUtils = { shuffle, wait, esc };
+})();
+
+</script>
+<script>/* themes-new.js */
+/* Bốn chủ đề: Vòng quay, Đào vàng, Đua bi, Quà Noel.
+ * Cùng quy ước với themes.js: run(ctx) trả về Promise khi màn chơi xong.
+ */
+(function () {
+  const { sprite, COLORS } = window.Sprites;
+  const { setup, grid, labelVars, addItem, addActor, pos, burst, popText, emote, pick, markWinner, wait, rand, clamp, shuffle, esc } = window.ThemeKit;
+  const gsap = window.gsap;
+  const THEMES = window.THEMES;
+  const mod = (a, n) => ((a % n) + n) % n;
+  const div = (parent, cls, html) => {
+    const d = document.createElement('div');
+    d.className = cls;
+    if (html != null) d.innerHTML = html;
+    parent.append(d);
+    return d;
+  };
+  /** Tên ngắn cho chỗ chật: hai chữ cuối. */
+  /** Màn hình hẹp (điện thoại): bớt số em trên sân và dùng tên ngắn cho dễ đọc. Luôn giữ em được gọi. */
+  function fitPool(ctx, max) {
+    if (ctx.stage.clientWidth >= 600) return ctx;
+    const others = ctx.pool.filter((s) => s !== ctx.winner).slice(0, max - 1);
+    return { ...ctx, pool: shuffle([ctx.winner, ...others]), small: true };
+  }
+  const shortName = (name) => name.split(' ').slice(-2).join(' ');
+
+  // ---------- 9. Vòng quay may mắn: chậm dần, suýt trúng rồi mới dừng ----------
+  THEMES.wheel = {
+    name: 'Vòng quay', icon: '🎡', cap: 24,
+    lead: 'Vòng quay dừng ở',
+    async run(ctx) {
+      const { field, W, H, T, ms, alive } = setup(ctx, 'wheel', 10000);
+      const n = ctx.pool.length, winIdx = ctx.pool.indexOf(ctx.winner);
+      const wide = W > H * 1.3;
+      const D = wide ? Math.min(H * 0.92, W * 0.6) : Math.min(W * 0.84, H * 0.72);
+      const cx = wide ? W * 0.03 + D / 2 : W * 0.47, cy = wide ? H / 2 : D / 2 + H * 0.03;
+      const seg = 360 / n, R = 100;
+      const pt = (deg, r) => `${(r * Math.cos(deg * Math.PI / 180)).toFixed(2)},${(r * Math.sin(deg * Math.PI / 180)).toFixed(2)}`;
+      const color = (i) => COLORS[i === n - 1 && n % 10 === 1 && n > 1 ? 5 : i % 10];
+      const slices = ctx.pool.map((s, i) => {
+        const a = i * seg;
+        const shape = n === 1 ? `<circle r="${R}" fill="${color(0)}"/>`
+          : `<path d="M0,0 L${pt(a - seg / 2, R)} A${R},${R} 0 ${seg > 180 ? 1 : 0} 1 ${pt(a + seg / 2, R)} Z" fill="${color(i)}"/>`;
+        let text = s.name;
+        const room = 68, maxByArc = Math.min(13, 2 * 66 * Math.sin(Math.min(seg, 90) * Math.PI / 360) * 0.72);
+        if (room / (text.length * 0.56) < 5 && text.split(' ').length > 2) text = shortName(text);
+        const fs = Math.min(maxByArc, room / (text.length * 0.56));
+        return `<g class="slice">${shape}<text transform="rotate(${a})" x="94" text-anchor="end" dominant-baseline="central" font-size="${fs.toFixed(2)}">${esc(text)}</text></g>`;
+      }).join('');
+      const bulbs = Array.from({ length: 24 }, (_, i) => { const [x, y] = pt(i * 15, 106).split(','); return `<circle class="bulb b${i % 2}" cx="${x}" cy="${y}" r="2.6"/>`; }).join('');
+      const wheel = div(field, 'wheel', `<svg viewBox="-112 -112 224 224"><circle r="111" fill="#3a2418"/><circle r="109.5" fill="#d9342f"/>${bulbs}<g class="disc">${slices}</g><circle r="15" fill="#3a2418"/><circle r="13" fill="#ffd23f"/><path d="M0-8l2.4 5 5.4.6-4 3.8 1 5.4L0 4.2l-4.8 2.6 1-5.4-4-3.8 5.4-.6z" fill="#fff"/></svg>`);
+      Object.assign(wheel.style, { width: D + 'px', height: D + 'px', left: cx + 'px', top: cy + 'px' });
+      const disc = wheel.querySelector('.disc');
+      const ptr = div(field, 'wheel-ptr', '<svg viewBox="0 0 60 40"><path d="M3 20 44 3q13 3 13 17T44 37z" fill="#ffd23f" stroke="#3a2418" stroke-width="4" stroke-linejoin="round"/><circle cx="43" cy="20" r="6" fill="#e0453a" stroke="#3a2418" stroke-width="3"/></svg>');
+      const pw = D * 0.13;
+      Object.assign(ptr.style, { width: pw + 'px', height: pw * 0.67 + 'px', left: cx + D * 0.43 + 'px', top: cy - pw * 0.33 + 'px' });
+      const board = div(field, wide ? 'wheel-board' : 'wheel-board low', '<small>Kim đang chỉ</small><b></b>');
+      const bx = cx + D / 2 + pw * 0.75;
+      Object.assign(board.style, wide ? { left: bx + 'px', width: W - bx - 14 + 'px', top: cy + 'px' } : { left: '4%', width: '92%', top: (cy + D / 2 + H) / 2 + 'px' });
+      const nameEl = board.querySelector('b');
+      nameEl.style.fontSize = clamp((wide ? W - bx : W * 0.55) * 0.15, 20, 54) + 'px';
+
+      const st = { a: rand(0, 360) };
+      let last = -1;
+      const idx = () => mod(Math.round(-st.a / seg), n);
+      const draw = () => {
+        disc.setAttribute('transform', `rotate(${st.a})`);
+        const i = idx();
+        if (i === last) return;
+        nameEl.textContent = ctx.pool[i].name;
+        board.style.setProperty('--c', color(i));
+        if (last >= 0) {
+          ctx.sfx.tick(900);
+          gsap.fromTo(ptr, { rotation: -16 }, { rotation: 0, duration: 0.18, ease: 'power2.out', overwrite: true });
+        }
+        last = i;
+      };
+      draw();
+      let on = 0;
+      const blink = () => { wheel.dataset.on = on ^= 1; };
+      blink();
+      if (ctx.preview) return;
+      const timer = setInterval(() => (alive() ? blink() : clearInterval(timer)), 220);
+      try {
+        // Lấy đà rồi quay. Kết ngẫu nhiên: dừng hẳn / suýt dừng ở ô trước / lố rồi trôi ngược lại
+        await gsap.to(st, { a: '-=35', duration: T(0.6), ease: 'power2.inOut', onUpdate: draw });
+        ctx.sfx.whoosh();
+        const end = n > 1 ? Math.floor(Math.random() * 3) : 0;
+        const off = end === 0 ? rand(-0.32, 0.32) : end === 1 ? -0.6 : 0.6;
+        const turns = clamp(Math.round(ctx.duration / 1400), 4, 11);
+        const goal = st.a + turns * 360 + mod(-winIdx * seg - (st.a + turns * 360), 360) + off * seg;
+        await gsap.to(st, { a: goal, duration: T(end ? 6.8 : 8.2), ease: 'power3.out', onUpdate: draw });
+        if (!alive()) return;
+        if (end) {
+          emote(field, cx + D * 0.5, cy - pw * 0.4, '😬', D * 0.1);
+          popText(field, cx, cy - D * 0.2, end === 1 ? 'Dừng chưa?' : 'Ơ ơ ơ…', 'puff-text', 0.7);
+          await wait(ms(0.7));
+          await gsap.to(st, { a: goal + (end === 1 ? 0.35 : -0.35) * seg, duration: T(0.9), ease: 'power1.inOut', onUpdate: draw });
+        }
+        if (!alive()) return;
+        ctx.sfx.bang();
+        wheel.classList.add('done');
+        wheel.querySelectorAll('.slice')[winIdx].classList.add('hit');
+        board.classList.add('good');
+        gsap.fromTo(board, { scale: 0.8 }, { scale: 1, duration: 0.6, ease: 'back.out(4)' });
+        burst(field, cx + D * 0.45, cy, 'shard', 26, COLORS, D * 0.35, true);
+        emote(field, cx, cy - D * 0.1, '🥳', D * 0.14);
+        await wait(1100);
+      } finally { clearInterval(timer); }
+    },
+  };
+
+  // ---------- 10. Đào vàng: móc lắc, bắn trúng đá / thuốc nổ / tuột, rồi kéo được vàng ----------
+  THEMES.gold = {
+    name: 'Đào vàng', icon: '⛏️', cap: 12,
+    lead: 'Thợ mỏ đào trúng cục vàng của',
+    async run(ctx) {
+      ctx = fitPool(ctx, 7);
+      const n = ctx.pool.length;
+      const fails = shuffle(n > 1 ? ['rock', 'tnt', 'slip'] : ['rock', 'tnt']).slice(0, Math.random() < 0.35 ? 1 : 2);
+      const { field, W, H, T, ms, alive } = setup(ctx, 'gold', 5200 + fails.length * 2900);
+      const surf = H * 0.215;                                   // mặt đất trong hình nền
+      const P = { x: W / 2, y: surf + 2 };
+      // Miếng đất phủ dưới chân để khớp mặt đất dù khung hình bị cắt
+      const mh = clamp(H * 0.23, 70, 190);
+      const miner = addActor(field, 'miner', mh * 1.07, mh, P.x - mh * 0.36, surf - mh * 0.46, 'miner');
+      const winch = div(field, 'winch');
+      const ws = mh * 0.34;
+      Object.assign(winch.style, { left: P.x + 'px', top: surf - ws * 0.4 + 'px', width: ws + 'px', height: ws + 'px' });
+
+      const extras = ['rock', 'tnt', 'rock', 'tnt', 'rock'].slice(0, n > 7 ? 4 : 5);
+      const total = n + extras.length;
+      const g = grid(total, W * 0.02, H * 0.33, W * 0.96, H * 0.66, 1.3);
+      labelVars(field, g.size, g.cellW * 0.98);
+      const r = Math.min(g.size * 0.27, H * 0.09);
+      field.style.setProperty('--label-size', clamp(g.size * 0.115, 13, 24) + 'px');
+      const slots = g.cells.map((c) => ({ x: c.x + rand(-0.1, 0.1) * g.cellW, y: c.y + rand(-0.2, -0.12) * g.cellH }));
+      // Ô "thông": đường móc bay tới không vướng ô khác
+      const clear = (s) => slots.every((o) => {
+        if (o === s) return true;
+        const L = Math.hypot(s.x - P.x, s.y - P.y), ux = (s.x - P.x) / L, uy = (s.y - P.y) / L;
+        const t = (o.x - P.x) * ux + (o.y - P.y) * uy;
+        return t < 0 || t > L || Math.abs((o.x - P.x) * uy - (o.y - P.y) * ux) > r * 1.15;
+      });
+      const open = shuffle(slots.filter(clear));
+      const take = () => {
+        const s = open.length ? open.pop() : slots[slots.length - 1];
+        slots.splice(slots.indexOf(s), 1);
+        return s;
+      };
+      const make = (kind, s, i) => {
+        const at = take2[i];
+        const k = kind === 'nugget' ? 1 : kind === 'tnt' ? 0.8 : 0.95;
+        const el = addItem(field, at.x, at.y, r * 2.3 * k, r * 1.9 * k, sprite(kind), s ? (ctx.small ? shortName(s.name) : s.name) : null, 'ore ' + kind);
+        return { el, kind, s, x: at.x, y: at.y, spr: el.querySelector('.spr') };
+      };
+      // Thứ tự nhận chỗ: em được gọi, đá, thuốc nổ, mồi nhử, rồi phần còn lại
+      const others = shuffle(ctx.pool.filter((s) => s !== ctx.winner));
+      const list = [['nugget', ctx.winner], ['rock'], ['tnt'], ...(others.length ? [['nugget', others[0]]] : []),
+        ...others.slice(1).map((s) => ['nugget', s]), ...extras.slice(2).map((k) => [k])];
+      const take2 = list.map(take);
+      const ores = list.map(([k, s], i) => make(k, s, i));
+      const win = ores[0], rock = ores[1], tnt = ores[2], decoy = ores[3];
+      ores.forEach((o) => { if (o.kind === 'nugget') gsap.fromTo(o.spr, { filter: 'brightness(0.95)' }, { filter: 'brightness(1.15)', duration: rand(0.6, 1.4), repeat: -1, yoyo: true, delay: rand(0, 1) }); });
+
+      // Dây và móc
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('class', 'rope');
+      svg.setAttribute('width', W); svg.setAttribute('height', H);
+      const rope = document.createElementNS(svgNS, 'line');
+      svg.append(rope);
+      field.append(svg);
+      const hs = clamp(r * 1.15, 34, 80);
+      const hook = addActor(field, 'hook', hs, hs, P.x, P.y, 'hook');
+      const hSpr = hook.querySelector('.spr');
+      const rest = hs * 0.35;
+      const K = { a: -0.9, len: rest, load: null };
+      const draw = () => {
+        const sx = Math.sin(K.a), cy = Math.cos(K.a);
+        const x = P.x + sx * K.len, y = P.y + cy * K.len;
+        rope.setAttribute('x1', P.x); rope.setAttribute('y1', P.y - 4); rope.setAttribute('x2', x); rope.setAttribute('y2', y);
+        hook.style.left = x + sx * hs / 2 + 'px';
+        hook.style.top = y + cy * hs / 2 + 'px';
+        hSpr.style.transform = `rotate(${-K.a}rad)`;
+        if (K.load) {
+          const d = hs * 0.75 + r * 0.5;
+          K.load.el.style.left = x + sx * d + 'px';
+          K.load.el.style.top = y + cy * d + 'px';
+        }
+      };
+      draw();
+      if (ctx.preview) return;
+
+      const mBob = miner.querySelector('.bob');
+      const face = (e) => emote(field, pos(miner).x - mh * 0.62, pos(miner).y + mh * 0.1, e, mh * 0.42);
+      const swing = async (o, sec) => {
+        const goal = Math.atan2(o.x - P.x, o.y - P.y), side = K.a > 0 ? -1 : 1;
+        await gsap.to(K, { a: side * 1.15, duration: T(sec * 0.4), ease: 'sine.inOut', onUpdate: draw });
+        await gsap.to(K, { a: -side * 1.05, duration: T(sec * 0.38), ease: 'sine.inOut', onUpdate: draw });
+        await gsap.to(K, { a: goal, duration: T(sec * 0.22), ease: 'sine.out', onUpdate: draw });
+      };
+      const shoot = async (o) => {
+        const L = Math.hypot(o.x - P.x, o.y - P.y) - hs * 0.75 - r * 0.45;
+        ctx.sfx.whoosh();
+        gsap.fromTo(mBob, { y: 6 }, { y: 0, duration: 0.3, ease: 'back.out(3)' });
+        await gsap.to(K, { len: Math.max(rest, L), duration: T(0.55), ease: 'power1.in', onUpdate: draw });
+        ctx.sfx.pop();
+        burst(field, o.x, o.y, 'dirt', 8, ['#6c4028', '#a8713f', '#d6a066'], r * 1.6);
+      };
+      // Kéo lên; nặng thì thợ mỏ gồng mình
+      const reel = (sec, toLen, heavy) => {
+        winch.classList.add('on');
+        const shake = heavy && gsap.to(mBob, { rotation: -7, x: -3, duration: 0.11, repeat: -1, yoyo: true });
+        let beat = 0;
+        return gsap.to(K, { len: toLen, duration: T(sec), ease: heavy ? 'sine.inOut' : 'power1.in', onUpdate() {
+          draw();
+          if (performance.now() - beat > 130) { beat = performance.now(); ctx.sfx.tick(heavy ? 180 : 420); }
+        } }).then(() => { winch.classList.remove('on'); if (shake) { shake.kill(); gsap.to(mBob, { rotation: 0, x: 0, duration: 0.2 }); } });
+      };
+
+      for (const f of fails) {
+        if (!alive()) return;
+        const o = f === 'rock' ? rock : f === 'tnt' ? tnt : decoy;
+        await swing(o, 1.25);
+        if (!alive()) return;
+        await shoot(o);
+        if (f === 'tnt') {
+          ctx.sfx.bang();
+          o.el.remove();
+          popText(field, o.x, o.y, 'BÙM!', 'boom-text', 0.8);
+          burst(field, o.x, o.y, 'shard', 26, ['#ff5a5a', '#ffd23f', '#ff9f1c', '#fff'], r * 4);
+          burst(field, o.x, o.y, 'smoke', 8, null, r * 2, true);
+          gsap.fromTo(field, { x: -14 }, { x: 0, duration: 0.6, ease: 'elastic.out(1,0.3)' });
+          ores.forEach((q) => { if (q !== o && Math.hypot(q.x - o.x, q.y - o.y) < g.size * 2) emote(field, q.x, q.y - r, pick(['😱', '😵', '🤯']), r * 0.9); });
+          face('🙀');
+          await reel(0.8, rest, false);
+        } else {
+          K.load = o;
+          o.el.style.zIndex = 45;
+          if (f === 'rock') {
+            face('😤');
+            await reel(1.1, rest + r * 0.2, true);
+            popText(field, P.x + W * 0.12, surf + r, 'Đá à?!', 'puff-text');
+            face('😩');
+            K.load = null;
+            gsap.to(o.el, { left: P.x + W * 0.22 * pick([-1, 1]), top: -r * 3, rotation: 300, duration: T(0.6), ease: 'power1.in', onComplete: () => o.el.remove() });
+          } else {
+            face('🤩');
+            emote(field, o.x, o.y - r, '😱', r);
+            await reel(0.75, K.len * 0.45, true);
+            K.load = null;
+            popText(field, pos(o.el).x, pos(o.el).y - r, 'TUỘT!', 'boom-text');
+            face('😭');
+            gsap.to(o.el, { left: o.x, top: o.y, duration: T(0.5), ease: 'bounce.out' });
+            emote(field, pos(o.el).x + r * 1.6, pos(o.el).y + r, '😮‍💨', r);
+            await reel(0.35, rest, false);
+          }
+        }
+      }
+      if (!alive()) return;
+      await swing(win, 1.6);
+      if (!alive()) return;
+      await shoot(win);
+      K.load = win;
+      win.el.style.zIndex = 3000;
+      emote(field, win.x, win.y - r, '😱', r);
+      face('😤');
+      await reel(2, rest + r * 0.6, true);
+      if (!alive()) return;
+      K.load = null;
+      ctx.sfx.bang();
+      ores.forEach((o) => { if (o !== win) o.el.classList.add('out'); });
+      face('🤑');
+      gsap.killTweensOf(win.spr);
+      gsap.set(win.spr, { filter: 'none' });
+      burst(field, P.x, surf + r, 'shard', 24, ['#ffd23f', '#fff3b0', '#ffb02e'], W * 0.2, true);
+      gsap.to(win.el, { left: W / 2, top: H * 0.55, duration: 0.6, ease: 'back.out(1.5)' });
+      markWinner(win.el, 1.8);
+      await wait(1200);
+    },
+  };
+
+  // ---------- 11. Đua bi: bi lăn qua máng dốc bằng vật lý thật ----------
+  // Chạy thử vật lý trước, xem viên nào về đích đầu tiên rồi mới gắn tên em được gọi cho viên đó.
+  const FACES = ['🐯', '🐸', '🐼', '🦊', '🐵', '🐷', '🐰', '🐨', '🦁', '🐮'];
+
+  function buildTrack(x0, x1, H, r) {
+    const rows = 4, top = r * 5.4, rh = (H - top - r * 1.4) / (rows - 0.62), drop = rh * 0.36, gap = r * 3.6;
+    const ramps = [], spinners = [];
+    for (let j = 0; j < rows; j++) {
+      const y = top + j * rh, ltr = j % 2 === 0, end = j === rows - 1;
+      const a = ltr ? x0 : x1, b = ltr ? x1 - (end ? 0 : gap) : x0 + (end ? 0 : gap);
+      ramps.push({ x1: a, y1: y, x2: b, y2: y + drop });
+      if (j === 1 || j === 2) {
+        const sx = (x0 + x1) / 2 + (j === 1 ? 0.12 : -0.12) * (x1 - x0);
+        const sy = y + drop * Math.abs(sx - a) / Math.abs(b - a);
+        spinners.push({ x: sx, y: sy - r * 3.1, len: r * 2, w: (ltr ? -1 : 1) * (j === 1 ? 3.2 : 4.2) });
+      }
+    }
+    const last = ramps[rows - 1], dir = last.x2 > last.x1 ? 1 : -1;
+    return { x0, x1, H, r, ramps, spinners, dir, finish: last.x2 - dir * r * 3.2, lastY: Math.min(last.y1, last.y2) - r * 3 };
+  }
+
+  function hitSegment(b, r, s, bounce) {
+    const dx = s.x2 - s.x1, dy = s.y2 - s.y1;
+    const t = clamp(((b.x - s.x1) * dx + (b.y - s.y1) * dy) / (dx * dx + dy * dy), 0, 1);
+    const nx = b.x - (s.x1 + dx * t), ny = b.y - (s.y1 + dy * t), d = Math.hypot(nx, ny) || 0.01;
+    if (d >= r) return;
+    const ux = nx / d, uy = ny / d, rx = s.vx ? s.vx * t : 0, ry = s.vy ? s.vy * t : 0;
+    b.x += ux * (r - d); b.y += uy * (r - d);
+    const v = (b.vx - rx) * ux + (b.vy - ry) * uy;
+    if (v < 0) { b.vx -= (1 + bounce) * v * ux; b.vy -= (1 + bounce) * v * uy; }
+  }
+
+  function simulate(track, n) {
+    const { r, x0, x1, ramps, spinners } = track;
+    const G = (x1 - x0) * 0.95, SUB = 4, dt = 1 / 60 / SUB;
+    const r0 = ramps[0], tilt = (r0.y2 - r0.y1) / (r0.x2 - r0.x1);
+    const order = shuffle(Array.from({ length: n }, (_, i) => i));
+    // Máng rộng ba làn: chỉ các viên cùng làn mới chạm nhau, nhờ vậy viên sau vượt được viên trước
+    const balls = order.map((slot, i) => ({
+      x: x0 + r * 1.3 + slot * r * 2.1, y: r0.y1 - r * 1.05 + tilt * (r * 1.3 + slot * r * 2.1), vx: rand(0, 60), vy: 0, a: 0, drag: rand(0.02, 0.4) + 0.12 * slot / n, lane: i % 3,
+    }));
+    const frames = [];
+    for (let f = 0; f < 60 * 40; f++) {
+      for (let k = 0; k < SUB; k++) {
+        const time = (f + k / SUB) / 60;
+        for (const b of balls) {
+          b.vy += G * dt;
+          b.vx *= 1 - b.drag * dt; b.vy *= 1 - b.drag * dt;
+          b.x += b.vx * dt; b.y += b.vy * dt;
+          b.a += (b.vx * dt) / r;
+        }
+        for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+          const p = balls[i], q = balls[j];
+          if (p.lane !== q.lane) continue;
+          const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 0.01;
+          if (d >= r * 2) continue;
+          const nx = dx / d, ny = dy / d, o = (r * 2 - d) / 2;
+          p.x -= nx * o; p.y -= ny * o; q.x += nx * o; q.y += ny * o;
+          const v = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny;
+          if (v < 0) { const m = -v * 0.75; p.vx -= m * nx; p.vy -= m * ny; q.vx += m * nx; q.vy += m * ny; }
+        }
+        for (const b of balls) {
+          for (const s of spinners) {
+            const a = s.w * time;
+            for (const h of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+              const ex = Math.cos(a + h) * s.len, ey = Math.sin(a + h) * s.len;
+              hitSegment(b, r, { x1: s.x, y1: s.y, x2: s.x + ex, y2: s.y + ey, vx: -ey * s.w, vy: ex * s.w }, 0.2);
+            }
+          }
+          for (const s of ramps) hitSegment(b, r, s, 0.25);
+          if (b.x < x0 + r) { b.x = x0 + r; b.vx = Math.abs(b.vx) * 0.45; }
+          if (b.x > x1 - r) { b.x = x1 - r; b.vx = -Math.abs(b.vx) * 0.45; }
+        }
+      }
+      frames.push(balls.map((b) => [b.x, b.y, b.a]));
+      const done = balls.findIndex((b) => b.y > track.lastY && (b.x - track.finish) * track.dir >= 0);
+      if (done >= 0) return { frames, first: done, order };
+    }
+    return null;
+  }
+
+  /** Tiến độ: máng thứ mấy + đã đi được bao xa trên máng đó. */
+  function progress(track, x, y) {
+    let j = track.ramps.findIndex((s) => y < Math.max(s.y1, s.y2) + track.r * 0.4);
+    if (j < 0) j = track.ramps.length - 1;
+    const s = track.ramps[j];
+    return j + clamp((x - s.x1) / (s.x2 - s.x1), 0, 1) * 0.999;
+  }
+
+  /** Số lần đổi ngôi đầu, tính nặng hơn khi càng gần đích. */
+  function leadChanges(track, sim) {
+    let prev = -1, score = 0;
+    for (let f = 0; f < sim.frames.length; f += 12) {
+      const p = sim.frames[f].map(([x, y]) => progress(track, x, y));
+      const l = p.indexOf(Math.max(...p));
+      if (prev >= 0 && l !== prev) score += 1 + 3 * f / sim.frames.length;
+      prev = l;
+    }
+    return score;
+  }
+
+  THEMES.race = {
+    name: 'Đua bi', icon: '🏁', cap: 10,
+    lead: 'Viên bi về đích đầu tiên là của',
+    async run(ctx) {
+      const { field, W, H, ms, alive } = setup(ctx, 'race', 11000);
+      const n = ctx.pool.length;
+      const boardW = W > 760 ? clamp(W * 0.23, 190, 300) : 0;
+      const x0 = 14, x1 = W - 14 - (boardW ? boardW + 12 : 0);
+      const r = clamp(Math.min(H * 0.031, (x1 - x0) * 0.028), 9, 30);
+      const track = buildTrack(x0, x1, H, r);
+      // Chạy thử vài cuộc đua, chọn cuộc đổi ngôi đầu nhiều nhất cho gay cấn
+      let sim = null;
+      for (let i = 0; i < (ctx.preview ? 1 : 8) || (!sim && i < 12); i++) {
+        const s = simulate(track, n);
+        if (s) s.swaps = leadChanges(track, s);
+        if (s && (!sim || s.swaps > sim.swaps)) sim = s;
+      }
+
+      // Vẽ đường đua
+      const line = (s) => `x1="${s.x1}" y1="${s.y1 + r * 0.3}" x2="${s.x2}" y2="${s.y2 + r * 0.3}"`;
+      const last = track.ramps[track.ramps.length - 1];
+      const fx = track.finish, fy = last.y2 - (last.y2 - last.y1) * Math.abs(fx - last.x2) / Math.abs(last.x2 - last.x1);
+      div(field, 'track', `<svg width="${W}" height="${H}"><rect x="${x0 - 8}" y="-20" width="${x1 - x0 + 16}" height="${H + 40}" fill="rgba(8,18,50,.45)" stroke="#ffd23f" stroke-width="8"/>
+        ${track.ramps.map((s) => `<line ${line(s)} stroke="#3a2418" stroke-width="${r * 0.6 + 6}" stroke-linecap="round"/><line ${line(s)} stroke="#ff9f45" stroke-width="${r * 0.6}" stroke-linecap="round"/><line ${line(s)} stroke="#ffd08a" stroke-width="${r * 0.18}" stroke-linecap="round" transform="translate(0 ${-r * 0.14})"/>`).join('')}
+        ${track.spinners.map((s) => `<g transform="translate(${s.x} ${s.y})"><g class="spin"><path d="M${-s.len} 0H${s.len}M0 ${-s.len}V${s.len}" stroke="#3a2418" stroke-width="${r * 0.45 + 5}" stroke-linecap="round"/><path d="M${-s.len} 0H${s.len}M0 ${-s.len}V${s.len}" stroke="#5ee0ff" stroke-width="${r * 0.45}" stroke-linecap="round"/></g><circle r="${r * 0.45}" fill="#fff" stroke="#3a2418" stroke-width="4"/></g>`).join('')}</svg>`);
+      const flag = div(field, 'race-finish', '<span>ĐÍCH</span>');
+      Object.assign(flag.style, { left: fx + 'px', top: fy - r * 4.2 + 'px', height: r * 4.2 + 'px', width: r * 0.7 + 'px' });
+      const spins = [...field.querySelectorAll('.spin')];
+
+      // Gắn tên: em được gọi vào viên về nhất
+      const rest = shuffle(ctx.pool.filter((s) => s !== ctx.winner));
+      const first = sim ? sim.first : 0;
+      const names = Array.from({ length: n }, (_, i) => (i === first ? ctx.winner : rest.pop()));
+      const faces = shuffle(FACES);
+      const balls = names.map((s, i) => {
+        const el = div(field, 'marble', `<span class="ball">${sprite('marble', i)}<i>${faces[i % faces.length]}</i></span><span class="label">${esc(shortName(s.name))}</span>`);
+        el.style.setProperty('--r', r + 'px');
+        if (sim && sim.order[i] % 2) el.classList.add('high');      // nhãn so le hai tầng cho đỡ chồng nhau
+        return { el, s, i, face: faces[i % faces.length], ball: el.querySelector('.ball') };
+      });
+      field.style.setProperty('--label-size', clamp(r * 0.85, 13, 22) + 'px');
+      const board = boardW ? div(field, 'race-board', '<h3>🏁 Dẫn đầu</h3><ol></ol>') : null;
+      if (board) board.style.width = boardW + 'px';
+      let lead = -1, lastBoard = 0;
+      const show = (t) => {
+        const N = sim.frames.length - 1, p = clamp(t, 0, 1) * N, f = Math.min(N - 1, Math.floor(p)), u = p - f;
+        const A = sim.frames[f], B = sim.frames[f + 1];
+        const ranks = balls.map((b, i) => {
+          const x = A[i][0] + (B[i][0] - A[i][0]) * u, y = A[i][1] + (B[i][1] - A[i][1]) * u;
+          b.x = x; b.y = y;
+          b.el.style.transform = `translate(${x}px,${y}px)`;
+          b.ball.style.transform = `rotate(${A[i][2] + (B[i][2] - A[i][2]) * u}rad)`;
+          return { i, p: progress(track, x, y) };
+        }).sort((a, b) => b.p - a.p);
+        spins.forEach((g, k) => g.setAttribute('transform', `rotate(${track.spinners[k].w * p / 60 * 180 / Math.PI})`));
+        const now = performance.now();
+        if (board && (now - lastBoard > 250 || t >= 1)) {
+          lastBoard = now;
+          const top = t >= 1 ? [{ i: first }, ...ranks.filter((q) => q.i !== first)] : ranks;
+          board.querySelector('ol').innerHTML = top.slice(0, 5).map((q) => `<li>${balls[q.i].face} ${esc(balls[q.i].s.name)}</li>`).join('');
+        }
+        return ranks[0].i;
+      };
+      if (!sim) { console.error('Đua bi: không mô phỏng được đường đua'); await wait(ms(1)); return; }
+      show(0);
+      if (ctx.preview) return;
+
+      // Đếm ngược
+      for (const w of ['3', '2', '1', 'CHẠY!']) {
+        if (!alive()) return;
+        popText(field, (x0 + x1) / 2, H * 0.45, w, 'count-text', 0.15);
+        ctx.sfx.tick(w.length > 1 ? 1000 : 500);
+        await wait(ms(w.length > 1 ? 0.3 : 0.5));
+      }
+      const d = { t: 0 };
+      let emoteAt = 0;
+      const play = (to, sec, ease) => gsap.to(d, { t: to, duration: ms(sec) / 1000, ease, onUpdate() {
+        if (!alive()) { this.kill(); return; }
+        const l = show(d.t), now = performance.now();
+        if (l !== lead && lead >= 0) ctx.sfx.tick(800);
+        lead = l;
+        if (now - emoteAt > 700) {
+          emoteAt = now;
+          const b = Math.random() < 0.5 ? balls[l] : pick(balls);
+          emote(field, b.x, b.y - r * 2.4, b.i === l ? pick(['😎', '🔥', '💨']) : pick(['😤', '😵‍💫', '💦', '😱']), r * 1.6);
+          ctx.sfx.tick(300 + Math.random() * 200);
+        }
+      } });
+      // Đoạn cuối quay chậm cho hồi hộp. Hết giờ thì hiện khung cuối dù trình duyệt bị nghẽn.
+      await Promise.race([play(0.88, 6.6, 'none'), wait(ms(6.6) + 1500)]);
+      if (!alive()) return;
+      await Promise.race([play(1, 2.1, 'none'), wait(ms(2.1) + 1500)]);
+      if (!alive()) return;
+      gsap.killTweensOf(d);
+      show(1);
+      const win = balls[first];
+      ctx.sfx.bang();
+      burst(field, win.x, win.y, 'shard', 26, COLORS, W * 0.18, true);
+      balls.forEach((b) => { if (b !== win) b.el.classList.add('out'); });
+      win.el.classList.add('win');
+      win.el.querySelector('.label').textContent = win.s.name;
+      gsap.to(win.el, { x: (x0 + x1) / 2, y: H * 0.5, scale: 2.6, duration: 0.7, ease: 'back.out(1.4)' });
+      win.ball.style.transform = 'none';
+      setTimeout(() => emote(field, (x0 + x1) / 2, H * 0.5 - r * 4, '🏆', r * 2.6), 500);
+      await wait(1200);
+    },
+  };
+
+  // ---------- 12. Quà Noel: xe tuần lộc thả quà, các hộp lần lượt mở ra món ngớ ngẩn ----------
+  const JUNK = ['🧦', '🥕', '🍌', '🧻', '🪨', '🥔', '🐟', '🧅', '🩴', '🥒', '🧽', '🦴'];
+  THEMES.xmas = {
+    name: 'Quà Noel', icon: '🎁', cap: 18,
+    lead: 'Hộp quà đặc biệt là của',
+    async run(ctx) {
+      ctx = fitPool(ctx, 9);
+      const { field, W, H, T, ms, alive } = setup(ctx, 'xmas', 11000);
+      const n = ctx.pool.length, winIdx = ctx.pool.indexOf(ctx.winner);
+      for (let i = 0; i < 45; i++) {                 // tuyết rơi
+        const s = div(field, 'snow');
+        const z = rand(4, 11);
+        Object.assign(s.style, { left: rand(0, W) + 'px', width: z + 'px', height: z + 'px', opacity: rand(0.5, 1) });
+        const dur = rand(5, 11);
+        gsap.fromTo(s, { y: -20, x: 0 }, { y: H + 20, x: rand(-60, 60), duration: dur, repeat: -1, ease: 'none' }).progress(Math.random());
+      }
+      const g = grid(n, W * 0.03, H * 0.36, W * 0.94, H * 0.62, 1.1);
+      labelVars(field, g.size, g.cellW * 0.96);
+      const bs = Math.min(g.size * 0.55, H * 0.24);
+      field.style.setProperty('--label-size', clamp(g.size * 0.125, 13, 28) + 'px');
+      const gifts = ctx.pool.map((s, i) => {
+        const c = g.cells[i], x = c.x + rand(-0.06, 0.06) * g.cellW, y = c.y;
+        const el = addItem(field, x, y, bs, bs, `<span class="box">${sprite('gift', i)}</span>`, ctx.small ? shortName(s.name) : s.name, 'gift');
+        el.style.zIndex = 10 + Math.round(y);
+        const box = el.querySelector('.box');
+        return { el, box, x, y, i, s };
+      });
+      const sw = clamp(W * 0.3, 180, 420), sh = sw * 0.47;
+      const sleigh = addActor(field, 'sleigh', sw, sh, -sw, H * 0.17, 'sleigh');
+      sleigh.style.zIndex = 2000;
+      gsap.to(sleigh.querySelector('.bob'), { y: -10, rotation: -3, duration: 0.45, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+      if (ctx.preview) { sleigh.style.left = W * 0.3 + 'px'; return; }
+
+      // 1) Xe bay qua, quà rơi xuống theo xe
+      gsap.set(gifts.map((q) => q.el), { opacity: 0 });
+      const fly = T(2.6);
+      gsap.to(sleigh, { left: W + sw, duration: fly, ease: 'none' });
+      gsap.fromTo(sleigh, { top: H * 0.22 }, { top: H * 0.13, duration: fly / 2, yoyo: true, repeat: 1, ease: 'sine.inOut' });
+      gifts.forEach((q) => {
+        const delay = fly * (q.x - sw * 0.2 + sw) / (W + sw * 2);
+        gsap.set(q.el, { opacity: 1, delay });
+        gsap.fromTo(q.el, { top: H * 0.2 }, { top: q.y, duration: T(0.8), delay, ease: 'bounce.out', immediateRender: false,
+          onStart: () => ctx.sfx.tick(700 + Math.random() * 500),
+          onComplete: () => burst(field, q.x, q.y + bs * 0.4, 'dust', 3, ['#fff'], bs * 0.4, true) });
+      });
+      await wait(fly * 1000 + ms(0.5));
+      if (!alive()) return;
+
+      const shake = (q, reps, amt) => gsap.fromTo(q.box, { rotation: -amt }, { rotation: amt, duration: 0.06, repeat: reps, yoyo: true, onComplete: () => gsap.set(q.box, { rotation: 0 }) });
+      const openBox = (q, item) => {
+        q.box.innerHTML = sprite('gift_open', q.i);
+        gsap.killTweensOf(q.box);
+        gsap.fromTo(q.box, { scaleY: 0.6, scaleX: 1.2, rotation: 0 }, { scaleY: 1, scaleX: 1, duration: 0.5, ease: 'elastic.out(1,0.4)' });
+        burst(field, q.x, q.y - bs * 0.2, 'shard', 7, [COLORS[q.i % COLORS.length], '#fff6d8'], bs * 0.8, true);
+        ctx.sfx.pop();
+        if (item) emote(field, q.x, q.y - bs * 0.3, item, bs * 0.6);
+      };
+      const junkOpen = (q) => {
+        openBox(q, pick(JUNK));
+        setTimeout(() => q.el.classList.add('out'), 350);
+      };
+
+      // 2) Mở theo đợt cho tới khi còn 3 hộp, rồi mở từng hộp
+      let left = shuffle(gifts.filter((q) => q.i !== winIdx));
+      const waves = [];
+      const singles = Math.min(2, left.length);
+      let bulk = left.length - singles;
+      for (const share of [0.5, 0.6, 1]) {
+        const c = Math.min(bulk, Math.ceil(bulk * share));
+        if (c > 0) waves.push(c);
+        bulk -= c;
+      }
+      const waveSec = waves.length ? 3.6 / waves.length : 0;
+      for (const c of waves) {
+        const now = left.splice(0, c);
+        [...now, ...left, gifts[winIdx]].forEach((q) => { if (Math.random() < 0.7) shake(q, 5, 5); });
+        await wait(ms(waveSec * 0.45));
+        if (!alive()) return;
+        now.forEach((q, i) => setTimeout(() => { if (alive()) junkOpen(q); }, ms(waveSec * 0.35) * i / now.length));
+        await wait(ms(waveSec * 0.55));
+        if (!alive()) return;
+      }
+      while (left.length) {
+        // Hồi hộp: các hộp còn lại thay phiên nhau rung
+        const alive2 = shuffle([...left, gifts[winIdx]]);
+        for (const q of alive2) {
+          shake(q, 7, 9);
+          gsap.fromTo(q.box, { y: 0 }, { y: -bs * 0.18, duration: 0.14, yoyo: true, repeat: 1 });
+          emote(field, q.x, q.y - bs * 0.5, pick(['🤞', '🙏', '👀', '😬']), bs * 0.42);
+          ctx.sfx.tick(350);
+          await wait(ms(1.1 / alive2.length));
+          if (!alive()) return;
+        }
+        junkOpen(left.pop());
+        await wait(ms(0.55));
+        if (!alive()) return;
+      }
+
+      // 3) Hộp cuối cùng: rung mạnh, bật nắp, ánh sáng vàng
+      const win = gifts[winIdx];
+      shake(win, 13, 12);
+      await wait(ms(0.7));
+      if (!alive()) return;
+      win.el.style.zIndex = 3000;
+      const rays = div(field, 'rays');
+      Object.assign(rays.style, { left: W / 2 + 'px', top: H * 0.52 + 'px', width: H * 1.3 + 'px', height: H * 1.3 + 'px' });
+      gsap.fromTo(rays, { scale: 0, rotation: 0 }, { scale: 1, rotation: 60, duration: 1.6, ease: 'power2.out' });
+      gsap.to(win.el, { left: W / 2, top: H * 0.55, duration: 0.6, ease: 'back.out(1.4)' });
+      win.x = W / 2; win.y = H * 0.55;
+      openBox(win, null);
+      ctx.sfx.bang();
+      markWinner(win.el, 1.7);
+      setTimeout(() => emote(field, W / 2, H * 0.55 - bs * 0.7, '🌟', bs), 300);
+      await wait(1300);
+    },
+  };
 })();
 
 </script>
@@ -1885,6 +2710,7 @@ window.BUILTIN_ASSETS = {
   const { shuffle, esc } = window.ThemeUtils;
   const THEMES = window.THEMES;
   const THEME_KEYS = Object.keys(THEMES);
+  const THEME_HOTKEYS = '1234567890-=';
   const STORE_KEY = 'goiten.state.v1';
   const params = new URLSearchParams(location.search);
   const FAST = params.has('fast'); // dùng khi kiểm thử tự động
@@ -1898,6 +2724,7 @@ window.BUILTIN_ASSETS = {
     theme: 'candle',
     duration: 10,
     noRepeat: true,
+    mix: false,     // mỗi lượt tự đổi sang trò khác
     sound: true,
   }, load());
   if (!THEMES[state.theme]) state.theme = 'candle';
@@ -2089,6 +2916,7 @@ window.BUILTIN_ASSETS = {
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
+  let firstMix = true;   // lượt đầu chơi đúng trò đang hiện trên sân
   async function go() {
     if (running || !state.students.length) return;
     hideReveal();
@@ -2096,6 +2924,12 @@ window.BUILTIN_ASSETS = {
       state.called = [];
       toast('Đã gọi hết lớp. Bắt đầu vòng mới!');
     }
+    if (state.mix && !firstMix) {
+      const others = THEME_KEYS.filter((k) => k !== state.theme);
+      state.theme = others[Math.floor(Math.random() * others.length)];
+      render();
+    }
+    firstMix = false;
     running = true;
     $('goBtn').disabled = true;
     const winner = chooseWinner();
@@ -2181,20 +3015,21 @@ window.BUILTIN_ASSETS = {
     $('goBtn').disabled = running || !total;
     $('stageEmpty').hidden = total > 0;
     $('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+    $('mixBtn').setAttribute('aria-pressed', String(state.mix));
     $('noRepeat').checked = state.noRepeat;
     $('duration').value = state.duration;
     $('durationVal').textContent = state.duration;
     renderSecret();
   }
 
-  const ICON_SPRITE = { candle: 'ghost', space: 'rocket', hunter: 'hunter', claw: 'toy', balloon: 'balloon', duck: 'duck', dice: 'dice', fish: 'fish' };
+  const ICON_SPRITE = { candle: 'ghost', space: 'rocket', hunter: 'hunter', claw: 'toy', balloon: 'balloon', duck: 'duck', dice: 'dice', fish: 'fish', wheel: 'wheel', gold: 'nugget', race: 'marble', xmas: 'gift' };
   function themeIcon(k) {
     const key = ICON_SPRITE[k];
-    return window.Sprites.hasAsset(key) ? window.Sprites.sprite(key) : THEMES[k].icon;
+    return window.Sprites.sprite(key) || THEMES[k].icon;
   }
   function renderThemeTabs() {
     $('themeTabs').innerHTML = THEME_KEYS.map((k, i) =>
-      `<button class="theme-tab" data-key="${k}" title="Phím ${i + 1}"><span class="ico">${themeIcon(k)}</span>${THEMES[k].name}</button>`).join('');
+      `<button class="theme-tab" data-key="${k}" title="Phím ${THEME_HOTKEYS[i]}"><span class="ico">${themeIcon(k)}</span>${THEMES[k].name}</button>`).join('');
   }
 
   /** Dựng sân chờ (chưa bấm gọi) để giáo viên thấy chủ đề. */
@@ -2279,6 +3114,11 @@ window.BUILTIN_ASSETS = {
   $('againBtn').addEventListener('click', go);
   $('closeRevealBtn').addEventListener('click', hideReveal);
   $('reveal').addEventListener('click', (e) => { if (e.target === $('reveal') || e.target === $('confetti')) hideReveal(); });
+  $('mixBtn').addEventListener('click', () => {
+    state.mix = !state.mix;
+    save(); render();
+    toast(state.mix ? 'Mỗi lượt sẽ tự đổi sang một trò khác' : 'Giữ nguyên trò đang chọn');
+  });
   $('soundBtn').addEventListener('click', () => { state.sound = !state.sound; save(); render(); });
   $('settingsBtn').addEventListener('click', openSettings);
   $('openSettingsEmpty').addEventListener('click', openSettings);
@@ -2366,8 +3206,8 @@ window.BUILTIN_ASSETS = {
       if (e.target.tagName === 'BUTTON' && e.key === 'Enter') return;
       e.preventDefault();
       go();
-    } else if (/^[1-8]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      setTheme(THEME_KEYS[+e.key - 1]);
+    } else if (THEME_HOTKEYS.includes(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      setTheme(THEME_KEYS[THEME_HOTKEYS.indexOf(e.key)]);
     } else if (e.key === 'f' || e.key === 'F') {
       toggleFullscreen();
     }

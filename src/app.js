@@ -4,6 +4,7 @@
   const { shuffle, esc } = window.ThemeUtils;
   const THEMES = window.THEMES;
   const THEME_KEYS = Object.keys(THEMES);
+  const THEME_HOTKEYS = '1234567890-=';
   const STORE_KEY = 'goiten.state.v1';
   const params = new URLSearchParams(location.search);
   const FAST = params.has('fast'); // dùng khi kiểm thử tự động
@@ -17,6 +18,7 @@
     theme: 'candle',
     duration: 10,
     noRepeat: true,
+    mix: false,     // mỗi lượt tự đổi sang trò khác
     sound: true,
   }, load());
   if (!THEMES[state.theme]) state.theme = 'candle';
@@ -208,6 +210,7 @@
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
+  let firstMix = true;   // lượt đầu chơi đúng trò đang hiện trên sân
   async function go() {
     if (running || !state.students.length) return;
     hideReveal();
@@ -215,6 +218,12 @@
       state.called = [];
       toast('Đã gọi hết lớp. Bắt đầu vòng mới!');
     }
+    if (state.mix && !firstMix) {
+      const others = THEME_KEYS.filter((k) => k !== state.theme);
+      state.theme = others[Math.floor(Math.random() * others.length)];
+      render();
+    }
+    firstMix = false;
     running = true;
     $('goBtn').disabled = true;
     const winner = chooseWinner();
@@ -300,20 +309,21 @@
     $('goBtn').disabled = running || !total;
     $('stageEmpty').hidden = total > 0;
     $('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+    $('mixBtn').setAttribute('aria-pressed', String(state.mix));
     $('noRepeat').checked = state.noRepeat;
     $('duration').value = state.duration;
     $('durationVal').textContent = state.duration;
     renderSecret();
   }
 
-  const ICON_SPRITE = { candle: 'ghost', space: 'rocket', hunter: 'hunter', claw: 'toy', balloon: 'balloon', duck: 'duck', dice: 'dice', fish: 'fish' };
+  const ICON_SPRITE = { candle: 'ghost', space: 'rocket', hunter: 'hunter', claw: 'toy', balloon: 'balloon', duck: 'duck', dice: 'dice', fish: 'fish', wheel: 'wheel', gold: 'nugget', race: 'marble', xmas: 'gift' };
   function themeIcon(k) {
     const key = ICON_SPRITE[k];
-    return window.Sprites.hasAsset(key) ? window.Sprites.sprite(key) : THEMES[k].icon;
+    return window.Sprites.sprite(key) || THEMES[k].icon;
   }
   function renderThemeTabs() {
     $('themeTabs').innerHTML = THEME_KEYS.map((k, i) =>
-      `<button class="theme-tab" data-key="${k}" title="Phím ${i + 1}"><span class="ico">${themeIcon(k)}</span>${THEMES[k].name}</button>`).join('');
+      `<button class="theme-tab" data-key="${k}" title="Phím ${THEME_HOTKEYS[i]}"><span class="ico">${themeIcon(k)}</span>${THEMES[k].name}</button>`).join('');
   }
 
   /** Dựng sân chờ (chưa bấm gọi) để giáo viên thấy chủ đề. */
@@ -398,6 +408,11 @@
   $('againBtn').addEventListener('click', go);
   $('closeRevealBtn').addEventListener('click', hideReveal);
   $('reveal').addEventListener('click', (e) => { if (e.target === $('reveal') || e.target === $('confetti')) hideReveal(); });
+  $('mixBtn').addEventListener('click', () => {
+    state.mix = !state.mix;
+    save(); render();
+    toast(state.mix ? 'Mỗi lượt sẽ tự đổi sang một trò khác' : 'Giữ nguyên trò đang chọn');
+  });
   $('soundBtn').addEventListener('click', () => { state.sound = !state.sound; save(); render(); });
   $('settingsBtn').addEventListener('click', openSettings);
   $('openSettingsEmpty').addEventListener('click', openSettings);
@@ -485,8 +500,8 @@
       if (e.target.tagName === 'BUTTON' && e.key === 'Enter') return;
       e.preventDefault();
       go();
-    } else if (/^[1-8]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      setTheme(THEME_KEYS[+e.key - 1]);
+    } else if (THEME_HOTKEYS.includes(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      setTheme(THEME_KEYS[THEME_HOTKEYS.indexOf(e.key)]);
     } else if (e.key === 'f' || e.key === 'F') {
       toggleFullscreen();
     }

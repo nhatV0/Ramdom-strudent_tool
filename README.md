@@ -1,13 +1,13 @@
 # Gọi tên học sinh kiểu game
 
-Trang gọi tên ngẫu nhiên cho lớp học, có 6 màn chơi: 🕯️ Nến ma, 🚀 Vũ trụ, 🎯 Thợ săn, 🧸 Gắp thú, 🎈 Bóng bay, 🦆 Đua vịt.
+Trang gọi tên ngẫu nhiên cho lớp học, có 12 màn chơi: 🕯️ Nến ma, 🚀 Vũ trụ, 🎯 Thợ săn, 🧸 Gắp thú, 🎈 Bóng bay, 🦆 Đua vịt, 🎲 Xúc xắc, 🎣 Câu cá, 🎡 Vòng quay, ⛏️ Đào vàng, 🏁 Đua bi, 🎁 Quà Noel.
 Chạy hoàn toàn trên trình duyệt, không cần mạng, không cần máy chủ.
 
 ## Dùng ngay
 Tải file **`goi-ten-hoc-sinh.html`** về máy lớp học, bấm đúp để mở bằng Chrome hoặc Edge.
 
 1. Bấm ⚙️ → dán danh sách (mỗi dòng một tên) hoặc **Nhập file Excel** (.xlsx, .xls, .csv). Trang tự tìm cột "Họ và tên", hoặc ghép cột "Họ" + "Tên".
-2. Chọn chủ đề bằng 8 nút to ở cột bên phải (bấm được trên màn hình cảm ứng), hoặc phím `1`…`8`.
+2. Chọn chủ đề bằng 12 nút to ở cột bên phải (bấm được trên màn hình cảm ứng), hoặc phím `1`…`9`, `0`, `-`, `=`. Bấm **🔀 Đổi trò mỗi lượt** để mỗi lần gọi trang tự chuyển sang một trò khác.
 3. Bấm **GỌI TÊN** hoặc phím cách. Bấm nút ⛶ hoặc phím `F` để toàn màn hình khi chiếu.
 
 | Tính năng | Cách dùng |

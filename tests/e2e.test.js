@@ -116,15 +116,15 @@ test('bấm 3 lần vào tiêu đề mở bảng bí mật', async () => {
   await page.close();
 });
 
-test('cả 8 chủ đề chạy không lỗi, kể cả lớp đông', async () => {
+test('cả 12 chủ đề chạy không lỗi, kể cả lớp đông', async () => {
   const { page, errors } = await openPage();
   await addNames(page, Array.from({ length: 45 }, (_, i) => 'Nguyễn Thị Học Sinh ' + (i + 1)));
-  for (let k = 1; k <= 8; k++) {
-    await page.keyboard.press(String(k));
+  for (const k of '1234567890-=') {
+    await page.keyboard.press(k);
     const name = await callOnce(page);
     assert.match(name, /Học Sinh \d+/);
   }
-  assert.strictEqual((await page.textContent('#counter')).trim(), 'Còn 37/45');
+  assert.strictEqual((await page.textContent('#counter')).trim(), 'Còn 33/45');
   assert.deepStrictEqual(errors, []);
   await page.close();
 });
@@ -132,7 +132,7 @@ test('cả 8 chủ đề chạy không lỗi, kể cả lớp đông', async () 
 test('đổi chủ đề bằng nút bấm (màn hình cảm ứng)', async () => {
   const { page } = await openPage();
   await addNames(page, ['An', 'Bình', 'Cường']);
-  for (const key of ['space', 'hunter', 'claw', 'balloon', 'duck', 'dice', 'fish', 'candle']) {
+  for (const key of ['space', 'hunter', 'claw', 'balloon', 'duck', 'dice', 'fish', 'wheel', 'gold', 'race', 'xmas', 'candle']) {
     await page.click(`.theme-tab[data-key="${key}"]`);
     assert.strictEqual(await page.getAttribute(`.theme-tab[data-key="${key}"]`, 'aria-pressed'), 'true');
     assert.ok(await page.$eval('#stage', (el, k) => el.classList.contains('t-' + k), key));
@@ -171,4 +171,52 @@ test('danh sách được lưu lại khi mở lại trang', async () => {
   await page.reload();
   assert.strictEqual((await page.textContent('#counter')).trim(), 'Còn 1/2');
   await ctx.close();
+});
+
+test('4 trò mới chạy đúng với lớp rất ít em và gọi đúng em được chỉ định', async () => {
+  const { page, errors } = await openPage();
+  for (const names of [['An'], ['An', 'Bình'], ['An', 'Bình', 'Cường', 'Dũng', 'Hà']]) {
+    await addNames(page, names);
+    for (const key of ['wheel', 'gold', 'race', 'xmas']) {
+      await page.click(`.theme-tab[data-key="${key}"]`);
+      const want = names[names.length - 1];
+      await page.evaluate((w) => {
+        const { state } = window.__goiten;
+        state.called = [];
+        state.secret = [state.students.find((s) => s.name === w).id];
+      }, want);
+      assert.strictEqual(await callOnce(page), want, `${key}, lớp ${names.length} em`);
+    }
+  }
+  assert.deepStrictEqual(errors, []);
+  await page.close();
+});
+
+test('đua bi: mô phỏng luôn có viên về đích ở nhiều cỡ màn hình', async () => {
+  const { page, errors } = await openPage();
+  const logs = [];
+  page.on('console', (m) => { if (m.type() === 'error') logs.push(m.text()); });
+  await addNames(page, Array.from({ length: 12 }, (_, i) => 'Em ' + (i + 1)));
+  for (const [width, height] of [[1920, 1080], [1366, 768], [1024, 768], [800, 1000], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(300);
+    for (let i = 0; i < 4; i++) {
+      await page.click('.theme-tab[data-key="candle"]');
+      await page.click('.theme-tab[data-key="race"]');
+      assert.ok(await page.$('.race-finish'));
+    }
+  }
+  assert.deepStrictEqual([...errors, ...logs], []);
+  await page.close();
+});
+
+test('đổi trò mỗi lượt: hai lượt liền nhau không trùng trò', async () => {
+  const { page } = await openPage();
+  await addNames(page, Array.from({ length: 10 }, (_, i) => 'Em ' + (i + 1)));
+  await page.click('#mixBtn');
+  assert.strictEqual(await page.getAttribute('#mixBtn', 'aria-pressed'), 'true');
+  const seen = [];
+  for (let i = 0; i < 6; i++) { await callOnce(page); seen.push(await page.evaluate(() => window.__goiten.state.theme)); }
+  for (let i = 1; i < seen.length; i++) assert.notStrictEqual(seen[i], seen[i - 1]);
+  await page.close();
 });
