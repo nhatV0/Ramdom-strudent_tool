@@ -40,5 +40,21 @@ Gemini đôi khi trả nền trắng thay vì trong suốt. Khi đó dùng công
 | `fish` | Câu cá | A cute round cartoon fish, side view **facing right**, single color. Trang tự đổi màu. |
 | `bait` | Câu cá | A small fishing hook with a pink worm, simple, vertical |
 | `splash` | Câu cá | A cartoon water splash, white and light blue, wide shape |
+| `miner` | Đào vàng | An old gold miner with white beard and yellow helmet, full body, one arm reaching down to the right |
+| `hook` | Đào vàng | A metal grabbing hook with two prongs, front view, opening **downward** |
+| `nugget` | Đào vàng | A shiny faceted gold nugget |
+| `rock` | Đào vàng | A gray cracked rock |
+| `tnt` | Đào vàng | A red TNT crate with a lit fuse |
+| `bg_gold` | Đào vàng | Cross-section of a gold mine, sky and grass in the **top 21%**, brown soil layers below, 16:9 |
+| `marble` | Đua bi | A glossy glass marble, front view, single color. Trang tự đổi màu và gắn mặt con vật. |
+| `bg_race` | Đua bi | A cozy toy room wall, dark blue, very few details, 16:9 |
+| `gift` | Quà Noel | A closed gift box with a ribbon bow, front view, single color. Trang tự đổi màu. |
+| `gift_open` | Quà Noel | The same gift box, open, lid tilted |
+| `sleigh` | Quà Noel | Santa in a sleigh pulled by one reindeer, side view **facing right**, ảnh ngang 2:1 |
+| `bg_xmas` | Quà Noel | Snowy Christmas night, pine trees, big moon, snow ground from the middle down, 16:9 |
+| `wheel` | Vòng quay | Biểu tượng nhỏ trên nút chủ đề |
+| `bg_wheel` | Vòng quay | A game show stage with red curtains and purple light rays, 16:9 |
 
 Phi thuyền, phi tiêu, con vịt và con cá cần quay mặt sang phải vì trang tự xoay chúng theo hướng bay.
+
+Bốn chủ đề Vòng quay, Đào vàng, Đua bi, Quà Noel đang dùng hình vẽ SVG trong `src/sprites-new.js`; có ảnh cùng khóa thì trang tự dùng ảnh.

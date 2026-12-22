@@ -56,8 +56,15 @@
   let custom = {};
   try { custom = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { custom = {}; }
 
+  const drawn = {};                 // nền vẽ bằng SVG (data URL), dùng khi chưa có ảnh thật
   function assetUrl(key) {
-    return custom[key] || (window.BUILTIN_ASSETS || {})[key] || null;
+    return custom[key] || (window.BUILTIN_ASSETS || {})[key] || drawn[key] || null;
+  }
+  /** Thêm hình cho chủ đề mới: thông tin, SVG nhân vật, SVG nền. */
+  function register(info, svg, bg) {
+    Object.assign(ASSET_INFO, info);
+    Object.assign(SVG, svg);
+    for (const k of Object.keys(bg)) drawn[k] = bg[k]();
   }
 
   /** Trả về HTML của một hình. index dùng để đổi màu (bóng, hành tinh, thú bông). */
@@ -108,5 +115,5 @@
     });
   }
 
-  window.Sprites = { ASSET_INFO, COLORS, sprite, hasAsset, assetUrl, setCustom, fileToDataUrl, hasCustom: (k) => !!custom[k] };
+  window.Sprites = { register, ASSET_INFO, COLORS, sprite, hasAsset, assetUrl, setCustom, fileToDataUrl, hasCustom: (k) => !!custom[k] };
 })();

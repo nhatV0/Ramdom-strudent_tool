@@ -367,3 +367,77 @@ kbd { background: rgba(255,255,255,.15); border-radius: 6px; padding: 1px 7px; f
 .t-fish .pop-text { font-size: clamp(30px, 4.4vw, 64px); }
 .die.cube .spr > b.dice-num { inset: auto; left: 5%; top: 33%; width: 44%; height: 58%; transform: skewY(19deg); color: #3a2a1a; }
 .die.cube.win .dice-num { color: #e0453a; }
+
+/* Nút đổi trò mỗi lượt */
+.mix-btn { touch-action: manipulation; min-height: 40px; }
+.mix-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+/* Vòng quay */
+.t-wheel .bg { background: #5b2a9d; }
+.wheel { position: absolute; transform: translate(-50%, -50%); filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); }
+.wheel svg { width: 100%; height: 100%; display: block; }
+.slice path, .slice circle { stroke: #3a2418; stroke-width: .9; }
+.slice text { font-weight: 800; fill: #2a1a2e; font-family: var(--font); }
+.wheel.done .slice { opacity: .35; }
+.wheel.done .slice.hit { opacity: 1; }
+.bulb { fill: #b98a2a; }
+.wheel[data-on="0"] .b0, .wheel[data-on="1"] .b1 { fill: #fffbd0; }
+.wheel-ptr { position: absolute; z-index: 20; transform-origin: 85% 50%; filter: drop-shadow(0 4px 4px rgba(0,0,0,.4)); }
+.wheel-ptr svg { width: 100%; height: 100%; display: block; }
+.wheel-board {
+  position: absolute; translate: 0 -50%; padding: 16px 14px; text-align: center; overflow: hidden;
+  border-radius: 20px; background: #fffaf0; color: #2a1a2e; border: 6px solid #3a2418; border-top: 18px solid var(--c, #ffd23f);
+}
+.wheel-board small { display: block; font-size: 18px; font-weight: 700; color: #75627c; }
+.wheel-board b { display: flex; align-items: center; justify-content: center; line-height: 1.1; min-height: 3.3em; font-weight: 900; }
+.wheel-board.low { padding: 6px 12px 8px; border-width: 4px; border-top-width: 10px; }
+.wheel-board.low small { display: none; }
+.wheel-board.low b { min-height: 0; white-space: nowrap; }
+.wheel-board.good { background: var(--accent); }
+.wheel-board.good small { color: var(--accent-ink); }
+
+/* Đào vàng */
+.t-gold .bg { background: linear-gradient(#8fd8ff 0 22%, #835030 22%); }
+.t-gold .bg img { object-fit: fill; }
+.t-gold .miner { z-index: 40; }
+.winch { position: absolute; z-index: 41; transform: translate(-50%, -50%); border-radius: 50%; border: 4px solid #3a2418; background: repeating-conic-gradient(#d9a066 0 45deg, #a8713f 0 90deg); }
+.winch.on { animation: winch .5s linear infinite; }
+@keyframes winch { to { transform: translate(-50%, -50%) rotate(-360deg); } }
+.rope { position: absolute; inset: 0; z-index: 38; pointer-events: none; }
+.rope line { stroke: #2a1a10; stroke-width: 5; stroke-linecap: round; }
+.t-gold .hook { z-index: 46; }
+.t-gold .hook .spr { transform-origin: 50% 50%; }
+.ore { z-index: 10; }
+.ore .label { position: absolute; top: 94%; left: 50%; translate: -50% 0; width: max-content; }
+.dirt { width: 11px; height: 11px; border-radius: 4px; }
+
+/* Đua bi */
+.t-race .bg { background: #24407c; }
+.track, .track svg { position: absolute; inset: 0; }
+.race-finish { position: absolute; transform: translateX(-50%); z-index: 5; background: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 12px 12px; }
+.race-finish span { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); padding: 1px 8px; border-radius: 8px; background: #e0453a; color: #fff; font-weight: 900; font-size: 16px; }
+.marble { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 10; }
+.marble .ball { position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2); }
+.marble .ball > img, .marble .ball > svg { width: 100%; height: 100%; display: block; }
+.marble .ball i { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-size: calc(var(--r) * 1.15); line-height: 1; }
+.marble .label { position: absolute; bottom: calc(var(--r) + 1px); left: 0; transform: translateX(-50%); display: block; width: max-content; max-width: none; padding: 0 7px; margin: 0; white-space: nowrap; }
+.marble.high .label { bottom: calc(var(--r) + var(--label-size) * 1.15 + 3px); }
+.marble.win .label { bottom: calc(var(--r) + 1px); }
+.marble.out { opacity: .25; }
+.marble.win { z-index: 3000; }
+.marble.win .label { background: var(--accent); color: var(--accent-ink); text-shadow: none; }
+.race-board { position: absolute; right: 10px; top: 10px; z-index: 20; padding: 12px 14px; border-radius: 16px; background: rgba(8, 18, 50, .82); border: 3px solid #ffd23f; }
+.race-board h3 { margin: 0 0 6px; font-size: 22px; color: var(--accent); }
+.race-board ol { margin: 0; padding: 0; list-style: none; font-size: 19px; font-weight: 700; line-height: 1.25; }
+.race-board li { padding: 5px 0; border-top: 1px solid rgba(255,255,255,.15); }
+.race-board li:first-child { font-size: 23px; color: #ffe680; }
+.count-text { font-size: clamp(60px, 12vw, 170px); color: #ffd23f; }
+
+/* Quà Noel */
+.t-xmas .bg { background: linear-gradient(#16264f 0 48%, #e6f0fb 48%); }
+.snow { position: absolute; top: 0; border-radius: 50%; background: #fff; z-index: 1900; pointer-events: none; }
+.gift .box { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
+.gift .box > img, .gift .box > svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+.rays { position: absolute; z-index: 2400; margin: 0; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(rgba(255, 226, 110, .75) 0 12deg, transparent 12deg 24deg);
+  -webkit-mask: radial-gradient(circle, #000 10%, transparent 68%); mask: radial-gradient(circle, #000 10%, transparent 68%); }
